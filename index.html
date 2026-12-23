@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZUNO - ابزارهای آنلاین رایگان</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0d1224;color:white}
+header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:30px;font-weight:bold;color:#70e1ff}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px 18px;background:#6c63ff;color:white}
+.hero{text-align:center;padding:75px 20px}
+.hero h1{font-size:42px}
+.hero p{color:#bbc5dc;font-size:18px}
+.tools{padding:25px 8%;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#19213b;padding:25px;border-radius:18px;text-align:center}
+.card h3{color:#70e1ff}
+.card p{color:#bbc5dc}
+footer{text-align:center;padding:35px;color:#9ba8c4}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ZUNO</div>
+<button onclick="changeLang()">English / فارسی</button>
+</header>
+
+<section class="hero">
+<h1 id="title">همه ابزارهای مورد نیازت، در یک جا</h1>
+<p id="subtitle">ابزارهای آنلاین رایگان، سریع و ساده</p>
+</section>
+
+<section class="tools">
+<div class="card">
+<h3>📄 عکس به PDF</h3>
+<p>تبدیل تصاویر به فایل PDF</p>
+<input type="file" accept="image/*" multiple>
+</div>
+
+<div class="card">
+<h3>🔳 ساخت QR Code</h3>
+<input id="qrtext" placeholder="متن یا لینک">
+<button onclick="makeQR()">ساخت QR</button>
+<div id="qr"></div>
+</div>
+
+<div class="card">
+<h3>🔐 ساخت رمز</h3>
+<button onclick="makePass()">ساخت رمز تصادفی</button>
+<p id="pass"></p>
+</div>
+
+<div class="card">
+<h3>📝 شمارش کلمات</h3>
+<textarea id="words" placeholder="متنت را بنویس..." oninput="countWords()"></textarea>
+<p id="count">تعداد کلمات: ۰</p>
+</div>
+</section>
+
+<footer>© 2026 ZUNO - Everything You Need, In One Place</footer>
+
+<script>
+function makePass(){
+let chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$";
+let pass="";
+for(let i=0;i<16;i++)pass+=chars[Math.floor(Math.random()*chars.length)];
+document.getElementById("pass").innerText=pass;
+}
+function countWords(){
+let t=document.getElementById("words").value.trim();
+document.getElementById("count").innerText="تعداد کلمات: "+(t?t.split(/\s+/).length:0);
+}
+function makeQR(){
+let t=document.getElementById("qrtext").value;
+if(!t)return;
+document.getElementById("qr").innerHTML='<img alt="QR Code" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(t)+'">';
+}
+let english=false;
+function changeLang(){
+english=!english;
+document.getElementById("title").innerText=english?"Everything You Need, In One Place":"همه ابزارهای مورد نیازت، در یک جا";
+document.getElementById("subtitle").innerText=english?"Free, fast and simple online tools":"ابزارهای آنلاین رایگان، سریع و ساده";
+document.documentElement.lang=english?"en":"fa";
+document.documentElement.dir=english?"ltr":"rtl";
+}
+</script>
+</body>
+</html>
