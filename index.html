@@ -1,89 +1,629 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<!DOCTYPE html><html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZUNO - ابزارهای آنلاین رایگان</title>
-<style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101329">
+<meta name="description" content="ZUNO - ابزارهای آنلاین رایگان برای زندگی دیجیتال ساده‌تر">
+<title>ZUNO — Everything You Need</title><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script><style>
+:root{
+ --bg:#0c1020;
+ --panel:#151c33;
+ --panel2:#1c2541;
+ --text:#f7f8ff;
+ --muted:#aab4ce;
+ --accent:#8b7cff;
+ --cyan:#62e5ed;
+ --border:rgba(255,255,255,.09);
+ --shadow:0 15px 40px rgba(0,0,0,.2);
+}
+body.light{
+ --bg:#f3f5fc;
+ --panel:#fff;
+ --panel2:#edf0fb;
+ --text:#20253b;
+ --muted:#69738c;
+ --border:rgba(20,30,70,.1);
+ --shadow:0 12px 35px rgba(30,40,90,.08);
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#0d1224;color:white}
-header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:30px;font-weight:bold;color:#70e1ff}
-button{cursor:pointer;border:0;border-radius:10px;padding:12px 18px;background:#6c63ff;color:white}
-.hero{text-align:center;padding:75px 20px}
-.hero h1{font-size:42px}
-.hero p{color:#bbc5dc;font-size:18px}
-.tools{padding:25px 8%;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:#19213b;padding:25px;border-radius:18px;text-align:center}
-.card h3{color:#70e1ff}
-.card p{color:#bbc5dc}
-footer{text-align:center;padding:35px;color:#9ba8c4}
-</style>
-</head>
-<body>
-<header>
-<div class="logo">ZUNO</div>
-<button onclick="changeLang()">English / فارسی</button>
-</header>
-
-<section class="hero">
-<h1 id="title">همه ابزارهای مورد نیازت، در یک جا</h1>
-<p id="subtitle">ابزارهای آنلاین رایگان، سریع و ساده</p>
-</section>
-
-<section class="tools">
-<div class="card">
-<h3>📄 عکس به PDF</h3>
-<p>تبدیل تصاویر به فایل PDF</p>
-<input type="file" accept="image/*" multiple>
-</div>
-
-<div class="card">
-<h3>🔳 ساخت QR Code</h3>
-<input id="qrtext" placeholder="متن یا لینک">
-<button onclick="makeQR()">ساخت QR</button>
-<div id="qr"></div>
-</div>
-
-<div class="card">
-<h3>🔐 ساخت رمز</h3>
-<button onclick="makePass()">ساخت رمز تصادفی</button>
-<p id="pass"></p>
-</div>
-
-<div class="card">
-<h3>📝 شمارش کلمات</h3>
-<textarea id="words" placeholder="متنت را بنویس..." oninput="countWords()"></textarea>
-<p id="count">تعداد کلمات: ۰</p>
-</div>
-</section>
-
-<footer>© 2026 ZUNO - Everything You Need, In One Place</footer>
-
-<script>
-function makePass(){
-let chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$";
-let pass="";
-for(let i=0;i<16;i++)pass+=chars[Math.floor(Math.random()*chars.length)];
-document.getElementById("pass").innerText=pass;
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ transition:.25s;
 }
-function countWords(){
-let t=document.getElementById("words").value.trim();
-document.getElementById("count").innerText="تعداد کلمات: "+(t?t.split(/\s+/).length:0);
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+ position:sticky;
+ top:0;
+ z-index:10;
+ background:var(--bg);
+ border-bottom:1px solid var(--border);
+ padding:15px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
-function makeQR(){
-let t=document.getElementById("qrtext").value;
-if(!t)return;
-document.getElementById("qr").innerHTML='<img alt="QR Code" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(t)+'">';
+.logo{
+ font-size:30px;
+ font-weight:900;
+ letter-spacing:2px;
+ background:linear-gradient(90deg,var(--cyan),var(--accent));
+ -webkit-background-clip:text;
+ color:transparent;
 }
+.header-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{
+ background:var(--panel);
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:10px 13px;
+}
+.hero{
+ text-align:center;
+ padding:75px 18px 45px;
+ background:
+ radial-gradient(ellipse at 50% 0%,rgba(139,124,255,.19),transparent 65%);
+}
+.badge{
+ display:inline-block;
+ padding:8px 15px;
+ border:1px solid var(--border);
+ border-radius:30px;
+ color:var(--cyan);
+ font-size:13px;
+}
+.hero h1{
+ font-size:clamp(32px,6vw,58px);
+ margin:23px 0 14px;
+ line-height:1.3;
+}
+.gradient{
+ background:linear-gradient(90deg,var(--cyan),#a99cff);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+.hero p{color:var(--muted);font-size:17px;line-height:1.8}
+.search-wrap{max-width:570px;margin:28px auto 0;position:relative}
+.search-wrap input{
+ width:100%;
+ padding:17px 20px;
+ border-radius:16px;
+ background:var(--panel);
+ border:1px solid var(--border);
+ color:var(--text);
+ outline:none;
+}
+.container{max-width:1200px;margin:auto;padding:20px 6% 65px}
+.section-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin:25px 0;
+}
+.section-head h2{font-size:24px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{
+ border:1px solid var(--border);
+ background:var(--panel);
+ color:var(--muted);
+ padding:9px 14px;
+ border-radius:25px;
+}
+.filter.active{background:var(--accent);color:white}
+.tools-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:17px;
+}
+.card{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:20px;
+ padding:22px;
+ position:relative;
+ transition:.25s;
+ box-shadow:var(--shadow);
+}
+.card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.tool-icon{
+ width:48px;height:48px;
+ display:grid;place-items:center;
+ border-radius:15px;
+ background:var(--panel2);
+ font-size:25px;
+}
+.favorite{
+ background:none;border:0;color:var(--muted);font-size:21px;
+}
+.favorite.selected{color:#ffca58}
+.card h3{margin:18px 0 8px;font-size:18px}
+.card p{color:var(--muted);font-size:13px;line-height:1.7;min-height:36px}
+.card .open-tool{
+ width:100%;
+ background:linear-gradient(100deg,#7164ef,#9b72f7);
+ color:white;
+ border:0;border-radius:11px;padding:12px;margin-top:12px;
+}
+.tool-area{
+ display:none;
+ margin-top:15px;
+ padding-top:14px;
+ border-top:1px solid var(--border);
+}
+.card.expanded .tool-area{display:block}
+input,textarea,select{
+ width:100%;
+ padding:12px;
+ border:1px solid var(--border);
+ border-radius:10px;
+ background:var(--panel2);
+ color:var(--text);
+ margin:7px 0;
+ outline:none;
+}
+input[type=file]{font-size:12px}
+input[type=range]{padding:0}
+textarea{resize:vertical;min-height:90px}
+.action{
+ width:100%;
+ border:0;
+ border-radius:10px;
+ padding:12px;
+ margin-top:8px;
+ background:var(--accent);
+ color:white;
+}
+.secondary{
+ background:var(--panel2);
+ color:var(--text);
+ border:1px solid var(--border);
+}
+.result{
+ color:var(--cyan);
+ font-size:13px;
+ overflow-wrap:anywhere;
+ line-height:1.8;
+}
+.small{font-size:12px;color:var(--muted);line-height:1.7}
+footer{
+ border-top:1px solid var(--border);
+ text-align:center;
+ padding:35px 15px;
+ color:var(--muted);
+ line-height:2;
+}
+.empty{color:var(--muted);text-align:center;padding:35px;display:none}
+a.download{display:block;color:var(--cyan);margin:10px}
+.calc-screen{
+ font-size:25px;
+ text-align:left;
+ direction:ltr;
+}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.calc-grid button{
+ padding:14px 5px;
+ border:0;border-radius:9px;
+ background:var(--panel2);color:var(--text);
+}
+.timer-display{font-size:32px;text-align:center;padding:15px;color:var(--cyan)}
+@media(max-width:600px){
+ header{padding:12px 4%}
+ .logo{font-size:25px}
+ .hero{padding-top:55px}
+ .container{padding-left:4%;padding-right:4%}
+ .tools-grid{grid-template-columns:1fr}
+}
+</style></head><body><header>
+ <div class="logo">ZUNO.</div>
+ <div class="header-actions">
+  <button class="icon-btn" onclick="toggleTheme()" aria-label="Change theme">☀️ / 🌙</button>
+  <button class="icon-btn" onclick="toggleLanguage()" id="languageButton">EN</button>
+ </div>
+</header><section class="hero">
+ <span class="badge" data-fa="✦ جعبه ابزار دیجیتال شما" data-en="✦ Your Digital Toolbox">✦ جعبه ابزار دیجیتال شما</span>
+ <h1>
+  <span data-fa="همه چیزهایی که نیاز داری،" data-en="Everything You Need,">همه چیزهایی که نیاز داری،</span>
+  <br>
+  <span class="gradient" data-fa="در یک جا!" data-en="All in One Place!">در یک جا!</span>
+ </h1>
+ <p data-fa="ابزارهای رایگان، سریع و کاربردی برای زندگی دیجیتال ساده‌تر"
+ data-en="Free, fast and useful tools for a simpler digital life">
+ ابزارهای رایگان، سریع و کاربردی برای زندگی دیجیتال ساده‌تر
+ </p>
+ <div class="search-wrap">
+  <input id="search" placeholder="🔍 جست‌وجوی ابزار..." oninput="renderTools()">
+ </div>
+</section><main class="container"> <div class="section-head">
+  <h2 data-fa="ابزارهای ZUNO" data-en="ZUNO Tools">ابزارهای ZUNO</h2>
+  <span class="small" id="toolCount"></span>
+ </div> <div class="filters">
+  <button class="filter active" data-category="all" onclick="setCategory('all',this)" data-fa="همه" data-en="All">همه</button>
+  <button class="filter" data-category="file" onclick="setCategory('file',this)" data-fa="فایل و PDF" data-en="Files & PDF">فایل و PDF</button>
+  <button class="filter" data-category="image" onclick="setCategory('image',this)" data-fa="تصاویر" data-en="Images">تصاویر</button>
+  <button class="filter" data-category="text" onclick="setCategory('text',this)" data-fa="متن و رمز" data-en="Text & Password">متن و رمز</button>
+  <button class="filter" data-category="utility" onclick="setCategory('utility',this)" data-fa="ابزارهای روزمره" data-en="Utilities">ابزارهای روزمره</button>
+ </div> <div class="section-head">
+  <h2 data-fa="همه ابزارها" data-en="All Tools">همه ابزارها</h2>
+ </div> <div class="tools-grid" id="toolsGrid"></div>
+ <div class="empty" id="empty">ابزاری پیدا نشد.</div> <div class="section-head">
+  <h2 data-fa="⭐ علاقه‌مندی‌ها" data-en="⭐ Favorites">⭐ علاقه‌مندی‌ها</h2>
+ </div>
+ <div class="tools-grid" id="favoritesGrid"></div> <div class="section-head">
+  <h2 data-fa="🕘 ابزارهای اخیر" data-en="🕘 Recently Used">🕘 ابزارهای اخیر</h2>
+ </div>
+ <div class="tools-grid" id="recentGrid"></div></main><footer>
+ <div class="logo">ZUNO.</div>
+ <div data-fa="Everything You Need, In One Place" data-en="Everything You Need, In One Place">Everything You Need, In One Place</div>
+ <div>© 2026 ZUNO. All rights reserved.</div>
+ <div class="small" data-fa="ابزارهای آنلاین رایگان و کاربردی" data-en="Free and useful online tools">ابزارهای آنلاین رایگان و کاربردی</div>
+</footer><script>
+const definitions=[
+{id:"imagepdf",cat:"file",icon:"📄",fa:"عکس به PDF",en:"Image to PDF",descFa:"چند تصویر را به یک فایل PDF تبدیل کن.",descEn:"Convert multiple images into one PDF."},
+{id:"pdfimage",cat:"file",icon:"📑",fa:"PDF به عکس",en:"PDF to Images",descFa:"صفحات PDF را به تصویر تبدیل کن.",descEn:"Convert PDF pages into images."},
+{id:"mergepdf",cat:"file",icon:"📚",fa:"ادغام PDF",en:"Merge PDFs",descFa:"چند فایل PDF را با هم ترکیب کن.",descEn:"Combine multiple PDF files."},
+{id:"optimizepdf",cat:"file",icon:"🗜️",fa:"بهینه‌سازی PDF",en:"Optimize PDF",descFa:"فایل PDF را دوباره ذخیره و بازسازی کن.",descEn:"Re-save and rebuild a PDF file."},
+{id:"compress",cat:"image",icon:"🖼️",fa:"فشرده‌سازی عکس",en:"Compress Image",descFa:"حجم تصویر را با انتخاب کیفیت کاهش بده.",descEn:"Reduce image size by choosing quality."},
+{id:"resize",cat:"image",icon:"📐",fa:"تغییر اندازه عکس",en:"Resize Image",descFa:"ابعاد تصویر را به اندازه دلخواه تغییر بده.",descEn:"Change image dimensions."},
+{id:"convert",cat:"image",icon:"🔄",fa:"تبدیل فرمت عکس",en:"Image Converter",descFa:"تصویر را به PNG، JPG یا WEBP تبدیل کن.",descEn:"Convert images to PNG, JPG or WEBP."},
+{id:"qr",cat:"utility",icon:"🔳",fa:"ساخت QR Code",en:"QR Code Generator",descFa:"برای متن یا لینک خود QR بساز.",descEn:"Create a QR code from text or a link."},
+{id:"password",cat:"text",icon:"🔐",fa:"ساخت رمز عبور",en:"Password Generator",descFa:"رمز تصادفی با طول دلخواه بساز.",descEn:"Generate a random password."},
+{id:"counter",cat:"text",icon:"📝",fa:"شمارش کلمات",en:"Word Counter",descFa:"تعداد کلمات، حروف و کاراکترها را بشمار.",descEn:"Count words, letters and characters."},
+{id:"units",cat:"utility",icon:"📏",fa:"تبدیل واحد",en:"Unit Converter",descFa:"واحدهای طول، وزن و دما را تبدیل کن.",descEn:"Convert length, weight and temperature."},
+{id:"calculator",cat:"utility",icon:"🧮",fa:"ماشین حساب",en:"Calculator",descFa:"محاسبات روزمره را انجام بده.",descEn:"Perform everyday calculations."},
+{id:"timer",cat:"utility",icon:"⏱️",fa:"تایمر و کرنومتر",en:"Timer & Stopwatch",descFa:"زمان را اندازه بگیر یا تایمر تنظیم کن.",descEn:"Measure time or set a timer."}
+];
+
 let english=false;
-function changeLang(){
-english=!english;
-document.getElementById("title").innerText=english?"Everything You Need, In One Place":"همه ابزارهای مورد نیازت، در یک جا";
-document.getElementById("subtitle").innerText=english?"Free, fast and simple online tools":"ابزارهای آنلاین رایگان، سریع و ساده";
-document.documentElement.lang=english?"en":"fa";
-document.documentElement.dir=english?"ltr":"rtl";
+let category="all";
+let favorites=JSON.parse(localStorage.getItem("zunoFavorites")||"[]");
+let recent=JSON.parse(localStorage.getItem("zunoRecent")||"[]");
+
+function tr(fa,en){return english?en:fa}
+function saveLists(){
+ localStorage.setItem("zunoFavorites",JSON.stringify(favorites));
+ localStorage.setItem("zunoRecent",JSON.stringify(recent));
 }
+function setCategory(cat,button){
+ category=cat;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+ button.classList.add("active");
+ renderTools();
+}
+function cardHTML(t){
+ const fav=favorites.includes(t.id);
+ return `<article class="card" id="card-${t.id}">
+ <div class="card-top">
+ <div class="tool-icon">${t.icon}</div>
+ <button class="favorite ${fav?"selected":""}" onclick="toggleFavorite('${t.id}')" aria-label="Favorite">★</button>
+ </div>
+ <h3>${tr(t.fa,t.en)}</h3>
+ <p>${tr(t.descFa,t.descEn)}</p>
+ <button class="open-tool" onclick="openTool('${t.id}')">${tr("باز کردن ابزار ←","Open Tool →")}</button>
+ <div class="tool-area">${toolHTML(t.id)}</div>
+ </article>`;
+}
+function renderTools(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const filtered=definitions.filter(t=>{
+ const matchesCategory=category==="all"||t.cat===category;
+ const text=(t.fa+" "+t.en+" "+t.descFa+" "+t.descEn).toLowerCase();
+ return matchesCategory&&text.includes(q);
+ });
+ document.getElementById("toolsGrid").innerHTML=filtered.map(cardHTML).join("");
+ document.getElementById("empty").style.display=filtered.length?"none":"block";
+ document.getElementById("toolCount").textContent=filtered.length+" / "+definitions.length;
+ renderLists();
+}
+function renderLists(){
+ document.getElementById("favoritesGrid").innerHTML=definitions.filter(t=>favorites.includes(t.id)).map(cardHTML).join("")||`<p class="small">${tr("هنوز ابزاری اضافه نکرده‌ای.","No favorites yet.")}</p>`;
+ document.getElementById("recentGrid").innerHTML=recent.map(id=>definitions.find(t=>t.id===id)).filter(Boolean).map(cardHTML).join("")||`<p class="small">${tr("هنوز ابزاری استفاده نشده.","No recent tools yet.")}</p>`;
+}
+function toggleFavorite(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ saveLists();renderTools();
+}
+function openTool(id){
+ const card=document.getElementById("card-"+id);
+ if(!card)return;
+ card.classList.toggle("expanded");
+ if(card.classList.contains("expanded")){
+ recent=[id,...recent.filter(x=>x!==id)].slice(0,5);
+ saveLists();renderLists();
+ }
+}
+function toggleTheme(){document.body.classList.toggle("light");localStorage.setItem("zunoTheme",document.body.classList.contains("light")?"light":"dark")}
+if(localStorage.getItem("zunoTheme")==="light")document.body.classList.add("light");
+
+function toggleLanguage(){
+ english=!english;
+ document.documentElement.lang=english?"en":"fa";
+ document.documentElement.dir=english?"ltr":"rtl";
+ document.getElementById("languageButton").textContent=english?"FA":"EN";
+ document.getElementById("search").placeholder=tr("🔍 جست‌وجوی ابزار...","🔍 Search tools...");
+ document.querySelectorAll("[data-fa]").forEach(el=>el.textContent=tr(el.dataset.fa,el.dataset.en));
+ renderTools();
+}
+
+function toolHTML(id){
+ const file=tr("انتخاب فایل","Choose file");
+ switch(id){
+ case "imagepdf":return `<input type="file" id="files-imagepdf" accept="image/*" multiple><button class="action" onclick="imageToPDF()">${tr("ساخت PDF","Create PDF")}</button><div class="result" id="res-imagepdf"></div>`;
+ case "pdfimage":return `<input type="file" id="files-pdfimage" accept="application/pdf"><button class="action" onclick="pdfToImage()">${tr("تبدیل صفحات","Convert pages")}</button><div class="result" id="res-pdfimage"></div>`;
+ case "mergepdf":return `<input type="file" id="files-mergepdf" accept="application/pdf" multiple><button class="action" onclick="mergePDF()">${tr("ادغام PDFها","Merge PDFs")}</button><div class="result" id="res-mergepdf"></div>`;
+ case "optimizepdf":return `<input type="file" id="files-optimizepdf" accept="application/pdf"><button class="action" onclick="optimizePDF()">${tr("بازسازی PDF","Rebuild PDF")}</button><p class="small">${tr("این کار تضمین نمی‌کند که حجم فایل کمتر شود.","This does not guarantee a smaller file.")}</p><div class="result" id="res-optimizepdf"></div>`;
+ case "compress":return `<input type="file" id="files-compress" accept="image/*"><label>${tr("کیفیت خروجی","Output quality")}</label><input type="range" id="quality" min="10" max="95" value="70"><button class="action" onclick="compressImage()">${tr("فشرده‌سازی","Compress")}</button><div class="result" id="res-compress"></div>`;
+ case "resize":return `<input type="file" id="files-resize" accept="image/*"><input type="number" id="width" placeholder="${tr("عرض (پیکسل)","Width (px)")}" min="1"><input type="number" id="height" placeholder="${tr("ارتفاع (پیکسل)","Height (px)")}" min="1"><button class="action" onclick="resizeImage()">${tr("تغییر اندازه","Resize")}</button><div class="result" id="res-resize"></div>`;
+ case "convert":return `<input type="file" id="files-convert" accept="image/*"><select id="imageFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option></select><button class="action" onclick="convertImage()">${tr("تبدیل فرمت","Convert")}</button><div class="result" id="res-convert"></div>`;
+ case "qr":return `<input id="qrText" placeholder="${tr("متن یا لینک","Text or link")}"><button class="action" onclick="makeQR()">${tr("ساخت QR","Create QR")}</button><div id="res-qr" class="result"></div>`;
+ case "password":return `<input type="number" id="passLength" min="6" max="64" value="16"><button class="action" onclick="makePassword()">${tr("ساخت رمز","Generate")}</button><p id="res-password" class="result"></p><button class="action secondary" onclick="copyPassword()">${tr("کپی رمز","Copy password")}</button>`;
+ case "counter":return `<textarea id="counterText" oninput="countText()" placeholder="${tr("متنت را اینجا بنویس...","Write your text here...")}"></textarea><div id="res-counter" class="result">${tr("کلمات: ۰ | حروف: ۰","Words: 0 | Characters: 0")}</div>`;case "units":return "<select id="unitType" onchange="unitOptions()"><option value="length">${tr("طول","Length")}</option><option value="weight">${tr("وزن","Weight")}</option><option value="temp">${tr("دما","Temperature")}</option></select><input type="number" id="unitValue" value="1"><select id="unitFrom"></select><select id="unitTo"></select><button class="action" onclick="convertUnit()">${tr("تبدیل","Convert")}</button><div id="res-units" class="result"></div>";
+case "calculator":return "<input class="calc-screen" id="calcScreen" readonly value="0"><div class="calc-grid">${["7","8","9","÷","4","5","6","×","1","2","3","-","0",".","C","+","(",")","⌫","="].map(x=>"<button onclick="calcPress('${x}')">${x}</button>").join("")}</div>";
+case "timer":return "<div class="timer-display" id="timerDisplay">00:00</div><input type="number" id="timerSeconds" min="1" value="60" placeholder="${tr("ثانیه","Seconds")}"><button class="action" onclick="startTimer()">${tr("شروع تایمر","Start timer")}</button><button class="action secondary" onclick="stopTimer()">${tr("توقف","Stop")}</button><hr style="border-color:var(--border)"><div class="timer-display" id="stopwatchDisplay">00:00.0</div><button class="action" onclick="startStopwatch()">${tr("شروع کرنومتر","Start stopwatch")}</button><button class="action secondary" onclick="stopStopwatch()">${tr("توقف کرنومتر","Stop stopwatch")}</button><button class="action secondary" onclick="resetStopwatch()">${tr("بازنشانی","Reset")}</button>";
+}
+return "";
+}
+
+function setResult(id,text){const el=document.getElementById("res-"+id);if(el)el.textContent=text}
+function download(blob,name){
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;a.download=name;a.click();
+setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function getFile(id){return document.getElementById("files-"+id)?.files?.[0]}
+function loadImage(file){
+return new Promise((resolve,reject)=>{
+const url=URL.createObjectURL(file),img=new Image();
+img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};
+img.onerror=()=>{URL.revokeObjectURL(url);reject(Error("Image error"))};
+img.src=url;
+});
+}
+function blobFromCanvas(canvas,type,quality){
+return new Promise(resolve=>canvas.toBlob(resolve,type,quality));
+}
+
+// Image to PDF
+async function imageToPDF(){
+try{
+const files=[...document.getElementById("files-imagepdf").files];
+if(!files.length)return alert(tr("عکس انتخاب کن.","Choose images first."));
+if(!window.jspdf)return alert("PDF library unavailable");
+const {jsPDF}=window.jspdf;
+const pdf=new jsPDF();
+for(let i=0;i<files.length;i++){
+const img=await loadImage(files[i]);
+const c=document.createElement("canvas");c.width=img.width;c.height=img.height;
+c.getContext("2d").drawImage(img,0,0);
+const data=c.toDataURL("image/jpeg",.92);
+if(i)pdf.addPage();
+const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();
+const scale=Math.min(pw/img.width,ph/img.height);
+const w=img.widthscale,h=img.heightscale;
+pdf.addImage(data,"JPEG",(pw-w)/2,(ph-h)/2,w,h);
+}
+pdf.save("ZUNO-images.pdf");setResult("imagepdf",tr("PDF آماده شد!","PDF created!"));
+}catch(e){setResult("imagepdf",tr("خطا در ساخت PDF","Could not create PDF"))}
+}
+
+// PDF to images
+async function pdfToImage(){
+try{
+const f=getFile("pdfimage");if(!f)return alert(tr("فایل انتخاب کن.","Choose a file."));
+const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+const box=document.getElementById("res-pdfimage");box.innerHTML="";
+for(let i=1;i<=pdf.numPages;i++){
+const page=await pdf.getPage(i),v=page.getViewport({scale:1.5});
+const c=document.createElement("canvas");c.width=v.width;c.height=v.height;
+await page.render({canvasContext:c.getContext("2d"),viewport:v}).promise;
+const blob=await blobFromCanvas(c,"image/png");
+const a=document.createElement("a");a.className="download";
+a.textContent=tr("دانلود صفحه ","Download page ")+i;
+a.href=URL.createObjectURL(blob);a.download="ZUNO-page-"+i+".png";
+box.appendChild(a);
+}
+}catch(e){setResult("pdfimage",tr("تبدیل ناموفق بود.","Conversion failed."))}
+}
+
+// Merge PDFs
+async function mergePDF(){
+try{
+const files=[...document.getElementById("files-mergepdf").files];
+if(files.length<2)return alert(tr("حداقل دو فایل انتخاب کن.","Choose at least two files."));
+const merged=await PDFLib.PDFDocument.create();
+for(const f of files){
+const doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+const pages=await merged.copyPages(doc,doc.getPageIndices());
+pages.forEach(p=>merged.addPage(p));
+}
+const bytes=await merged.save();
+download(new Blob([bytes],{type:"application/pdf"}),"ZUNO-merged.pdf");
+setResult("mergepdf",tr("فایل‌ها ادغام شدند!","PDFs merged!"));
+}catch(e){setResult("mergepdf",tr("ادغام ناموفق بود.","Merge failed."))}
+}
+
+// Rebuild PDF
+async function optimizePDF(){
+try{
+const f=getFile("optimizepdf");if(!f)return alert(tr("فایل انتخاب کن.","Choose a file."));
+const doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+const bytes=await doc.save({useObjectStreams:true});
+download(new Blob([bytes],{type:"application/pdf"}),"ZUNO-optimized.pdf");
+setResult("optimizepdf",tr("فایل بازسازی شد؛ ممکن است حجم کمتر نشده باشد.","File rebuilt; size may not decrease."));
+}catch(e){setResult("optimizepdf",tr("عملیات ناموفق بود.","Operation failed."))}
+}
+
+// Image compression
+async function compressImage(){
+try{
+const f=getFile("compress");if(!f)return alert(tr("عکس انتخاب کن.","Choose an image."));
+const img=await loadImage(f),c=document.createElement("canvas");
+c.width=img.width;c.height=img.height;c.getContext("2d").drawImage(img,0,0);
+const b=await blobFromCanvas(c,"image/jpeg",Number(document.getElementById("quality").value)/100);
+download(b,"ZUNO-compressed.jpg");
+setResult("compress",tr("حجم اولیه: ","Original: ")+Math.round(f.size/1024)+" KB | "+tr("خروجی: ","Output: ")+Math.round(b.size/1024)+" KB");
+}catch(e){setResult("compress",tr("فشرده‌سازی ناموفق بود.","Compression failed."))}
+}
+
+// Resize image
+async function resizeImage(){
+try{
+const f=getFile("resize"),w=Number(document.getElementById("width").value),h=Number(document.getElementById("height").value);
+if(!f||!w||!h||w>10000||h>10000)return alert(tr("عکس و ابعاد معتبر وارد کن.","Choose an image and valid dimensions."));
+const img=await loadImage(f),c=document.createElement("canvas");
+c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);
+download(await blobFromCanvas(c,"image/png"),"ZUNO-resized.png");
+setResult("resize",tr("تغییر اندازه انجام شد.","Image resized."));
+}catch(e){setResult("resize",tr("خطا در تغییر اندازه","Resize failed"))}
+}
+
+// Image converter
+async function convertImage(){
+try{
+const f=getFile("convert");if(!f)return alert(tr("عکس انتخاب کن.","Choose an image."));
+const img=await loadImage(f),c=document.createElement("canvas");
+c.width=img.width;c.height=img.height;c.getContext("2d").drawImage(img,0,0);
+const type=document.getElementById("imageFormat").value;
+const b=await blobFromCanvas(c,type,.92);
+download(b,"ZUNO-converted."+type.split("/")[1]);
+setResult("convert",tr("تبدیل انجام شد.","Conversion complete."));
+}catch(e){setResult("convert",tr("تبدیل ناموفق بود.","Conversion failed."))}
+}
+
+// QR
+function makeQR(){
+const text=document.getElementById("qrText").value.trim();
+if(!text)return alert(tr("متن یا لینک وارد کن.","Enter text or a link."));
+const box=document.getElementById("res-qr");
+box.innerHTML="";
+const img=document.createElement("img");
+img.alt="QR Code";img.width=180;img.height=180;
+img.src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data="+encodeURIComponent(text);
+box.appendChild(img);
+const a=document.createElement("a");a.className="download";
+a.href=img.src;a.target="_blank";a.rel="noopener";
+a.textContent=tr("باز کردن تصویر QR برای ذخیره","Open QR image to save");
+box.appendChild(a);
+}
+
+// Password
+function makePassword(){
+const n=Math.max(6,Math.min(64,Number(document.getElementById("passLength").value)||16));
+const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&";
+const values=new Uint32Array(n);crypto.getRandomValues(values);
+let out="";
+for(let i=0;i<n;i++)out+=chars[values[i]%chars.length];
+document.getElementById("res-password").textContent=out;
+}
+async function copyPassword(){
+const text=document.getElementById("res-password").textContent;
+if(!text)return;
+try{await navigator.clipboard.writeText(text);alert(tr("کپی شد!","Copied!"))}
+catch(e){alert(tr("کپی خودکار در دسترس نیست.","Clipboard unavailable."))}
+}
+
+// Word counter
+function countText(){
+const text=document.getElementById("counterText").value.trim();
+const words=text?text.split(/\s+/).length:0;
+const chars=text.length;
+const letters=text.replace(/\s/g,"").length;
+document.getElementById("res-counter").textContent=
+tr("کلمات: ","Words: ")+words+" | "+tr("کاراکترها: ","Characters: ")+chars+" | "+tr("بدون فاصله: ","Without spaces: ")+letters;
+}
+
+// Unit converter
+const unitData={
+length:{km:1000,m:1,cm:.01,mm:.001,mi:1609.344,ft:.3048},
+weight:{kg:1,g:.001,mg:.000001,lb:.453592,ton:1000},
+temp:{C:1,F:1,K:1}
+};
+function unitOptions(){
+const type=document.getElementById("unitType").value;
+const from=document.getElementById("unitFrom"),to=document.getElementById("unitTo");
+const units=Object.keys(unitData[type]);
+from.innerHTML=to.innerHTML="";
+units.forEach((u,i)=>{
+from.add(new Option(u,u));to.add(new Option(u,u));
+});
+if(units.length>1)to.selectedIndex=1;
+}
+function convertUnit(){
+const type=document.getElementById("unitType").value;
+const value=Number(document.getElementById("unitValue").value);
+const from=document.getElementById("unitFrom").value,to=document.getElementById("unitTo").value;
+if(!Number.isFinite(value))return;
+let result;
+if(type==="temp"){
+let c=from==="C"?value:from==="F"?(value-32)5/9:value-273.15;
+result=to==="C"?c:to==="F"?c9/5+32:c+273.15;
+}else result=value*unitData[type][from]/unitData[type][to];
+document.getElementById("res-units").textContent=result.toLocaleString(undefined,{maximumFractionDigits:6})+" "+to;
+}
+unitOptions();
+
+// Calculator
+function calcPress(key){
+const screen=document.getElementById("calcScreen");
+if(key==="C"){screen.value="0";return}
+if(key==="⌫"){screen.value=screen.value.slice(0,-1)||"0";return}
+if(key==="="){
+try{
+const expr=screen.value.replace(/×/g,"").replace(/÷/g,"/");
+if(!/^[0-9+-/(). ]+$/.test(expr))throw Error();
+const result=Function('"use strict";return ('+expr+')')();
+if(!Number.isFinite(result))throw Error();
+screen.value=String(result);
+}catch(e){screen.value="Error"}
+return;
+}
+screen.value=screen.value==="0"?key:screen.value+key;
+}
+
+// Timer and stopwatch
+let timerInterval=null,stopwatchInterval=null,timerRemaining=0,stopwatchStart=0,stopwatchElapsed=0;
+function formatTime(ms,decimal=false){
+const total=Math.max(0,ms);
+const minutes=Math.floor(total/60000);
+const seconds=Math.floor(total%60000/1000);
+return String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0")+(decimal?"."+Math.floor(total%1000/100):"");
+}
+function startTimer(){
+stopTimer();
+const seconds=Number(document.getElementById("timerSeconds").value);
+if(!seconds||seconds<1)return alert(tr("زمان معتبر وارد کن.","Enter a valid time."));
+timerRemaining=seconds*1000;
+document.getElementById("timerDisplay").textContent=formatTime(timerRemaining);
+timerInterval=setInterval(()=>{
+timerRemaining-=1000;
+document.getElementById("timerDisplay").textContent=formatTime(timerRemaining);
+if(timerRemaining<=0){stopTimer();alert(tr("زمان تمام شد!","Time is up!"))}
+},1000);
+}
+function stopTimer(){clearInterval(timerInterval);timerInterval=null}
+function startStopwatch(){
+if(stopwatchInterval)return;
+stopwatchStart=Date.now()-stopwatchElapsed;
+stopwatchInterval=setInterval(()=>{
+stopwatchElapsed=Date.now()-stopwatchStart;
+document.getElementById("stopwatchDisplay").textContent=formatTime(stopwatchElapsed,true);
+},100);
+}
+function stopStopwatch(){clearInterval(stopwatchInterval);stopwatchInterval=null}
+function resetStopwatch(){
+stopStopwatch();stopwatchElapsed=0;
+document.getElementById("stopwatchDisplay").textContent="00:00.0";
+}
+
+renderTools();
 </script>
+
 </body>
 </html>
