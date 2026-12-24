@@ -1,190 +1,1082 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101329">
-<meta name="description" content="ZUNO - ابزارهای آنلاین رایگان">
+<meta name="theme-color" content="#10101b">
+<meta name="description" content="ZUNO - Free online image, video, PDF and design tools.">
 <title>ZUNO — Everything You Need</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+
 <style>
-:root{--bg:#0c1020;--panel:#151c33;--text:#f7f8ff;--muted:#aab4ce;--accent:#8b7cff;--cyan:#62e5ed;--border:rgba(255,255,255,.1)}
-body.light{--bg:#f3f5fc;--panel:#fff;--text:#20253b;--muted:#69738c;--border:rgba(20,30,70,.1)}
+:root{
+ --bg:#0b0b14;
+ --panel:#151525;
+ --panel2:#202039;
+ --text:#f7f7ff;
+ --muted:#a5a5bd;
+ --accent:#8b6cff;
+ --cyan:#35d6c3;
+ --border:#30304a;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
-.logo{font-size:30px;font-weight:bold;color:var(--cyan)}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.icon-btn,.filter{padding:10px 15px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text)}
-.hero{text-align:center;padding:65px 15px 40px}
-.hero h1{font-size:clamp(32px,6vw,55px)}
-.hero p,.small{color:var(--muted);line-height:1.8}
-.gradient{color:var(--cyan)}
-.search{max-width:550px;margin:25px auto}
-.search input{width:100%;padding:16px;border-radius:14px}
-.container{max-width:1150px;margin:auto;padding:20px 5% 60px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
-.filter.active{background:var(--accent);color:white}
-.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px}
-.card h3{margin:15px 0 8px}
-.card p{color:var(--muted);font-size:13px;min-height:35px}
-.tool-icon{font-size:28px}
-.favorite{float:left;background:none;border:0;color:#ffca58;font-size:22px}
-.open-tool,.action{width:100%;padding:12px;border:0;border-radius:10px;background:var(--accent);color:white;margin-top:10px}
-.tool-area{display:none;border-top:1px solid var(--border);margin-top:15px;padding-top:12px}
-.card.expanded .tool-area{display:block}
-input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text)}
-textarea{min-height:100px}
-.result{color:var(--cyan);font-size:14px;overflow-wrap:anywhere;line-height:2}
-.secondary{background:var(--panel);border:1px solid var(--border);color:var(--text)}
-footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--border)}
-.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.calc-grid button{padding:13px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px}
-.timer-display{text-align:center;font-size:30px;color:var(--cyan);padding:12px}
-@media(max-width:600px){.tools-grid{grid-template-columns:1fr}.hero{padding-top:40px}}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Tahoma,sans-serif;
+ line-height:1.6;
+}
+header{
+ position:sticky;
+ top:0;
+ z-index:10;
+ padding:16px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#10101bee;
+ border-bottom:1px solid var(--border);
+ backdrop-filter:blur(12px);
+}
+.logo{
+ font-size:29px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+.logo span{color:var(--accent)}
+button{
+ border:0;
+ border-radius:12px;
+ padding:12px 17px;
+ background:var(--accent);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{filter:brightness(1.15)}
+button.secondary{
+ background:var(--panel2);
+ border:1px solid var(--border);
+}
+.hero{
+ text-align:center;
+ padding:65px 15px 40px;
+}
+.hero h1{
+ font-size:clamp(32px,6vw,58px);
+ margin:0 0 12px;
+}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted)}
+.container{
+ max-width:1150px;
+ margin:auto;
+ padding:20px;
+}
+.search{
+ width:100%;
+ padding:16px;
+ border-radius:14px;
+ border:1px solid var(--border);
+ background:var(--panel);
+ color:white;
+ font-size:16px;
+ outline:none;
+ margin:15px 0 22px;
+}
+.categories{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-bottom:22px;
+}
+.categories button{
+ background:var(--panel2);
+}
+.categories button.active{
+ background:var(--accent);
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+ gap:15px;
+}
+.card{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:21px;
+ cursor:pointer;
+ transition:.2s;
+}
+.card:hover{
+ transform:translateY(-4px);
+ border-color:var(--accent);
+}
+.card .icon{font-size:34px}
+.card h3{margin:8px 0 4px}
+.card p{
+ color:var(--muted);
+ font-size:13px;
+ margin:0;
+}
+#workspace{
+ display:none;
+ margin:25px 0 45px;
+}
+.toolbox{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:19px;
+ padding:22px;
+}
+.tool-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+}
+.field{margin:15px 0}
+label{
+ display:block;
+ color:var(--muted);
+ font-size:14px;
+ margin-bottom:7px;
+}
+input[type="text"],
+input[type="number"],
+select,
+textarea{
+ width:100%;
+ padding:13px;
+ border-radius:11px;
+ border:1px solid var(--border);
+ background:#10101b;
+ color:white;
+ font-size:15px;
+}
+input[type="file"]{
+ max-width:100%;
+ color:var(--muted);
+}
+input[type="range"]{
+ width:100%;
+ accent-color:var(--accent);
+}
+input[type="color"]{
+ width:100%;
+ height:43px;
+ border:0;
+ background:transparent;
+}
+.row{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:13px;
+}
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:17px;
+}
+.preview{
+ display:block;
+ max-width:100%;
+ max-height:430px;
+ margin:18px auto;
+ border-radius:12px;
+ background:#080810;
+}
+.note{
+ color:var(--muted);
+ font-size:13px;
+}
+.result{
+ color:var(--cyan);
+ margin-top:15px;
+ overflow-wrap:anywhere;
+}
+hr{
+ border:0;
+ border-top:1px solid var(--border);
+ margin:20px 0;
+}
+footer{
+ text-align:center;
+ color:var(--muted);
+ padding:35px 15px;
+ border-top:1px solid var(--border);
+}
+.hidden{display:none!important}
+@media(max-width:600px){
+ header{padding:13px 4%}
+ .container{padding:13px}
+ .toolbox{padding:15px}
+ .hero{padding-top:40px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">ZUNO.</div>
-<div>
-<button class="icon-btn" onclick="toggleTheme()">☀️ / 🌙</button>
-<button class="icon-btn" onclick="toggleLanguage()" id="langBtn">EN</button>
-</div>
+ <div class="logo">ZU<span>NO</span></div>
+ <button class="secondary" id="langBtn" onclick="toggleLanguage()">English</button>
 </header>
 
 <section class="hero">
-<div class="small">✦ Your Digital Toolbox</div>
-<h1>همه چیزهایی که نیاز داری،<br><span class="gradient">در یک جا!</span></h1>
-<p>ابزارهای رایگان، سریع و کاربردی برای زندگی دیجیتال ساده‌تر</p>
-<div class="search"><input id="search" placeholder="🔍 جست‌وجوی ابزار..." oninput="render()"></div>
+ <h1 id="heroTitle">همه ابزارها، <span>یک‌جا</span></h1>
+ <p id="heroSub">ابزارهای رایگان برای عکس، ویدیو، PDF و طراحی</p>
 </section>
 
 <main class="container">
-<h2>ابزارهای ZUNO</h2>
-<div class="filters">
-<button class="filter active" onclick="setCat('all',this)">همه</button>
-<button class="filter" onclick="setCat('file',this)">فایل و PDF</button>
-<button class="filter" onclick="setCat('image',this)">تصاویر</button>
-<button class="filter" onclick="setCat('text',this)">متن و رمز</button>
-<button class="filter" onclick="setCat('utility',this)">ابزارهای روزمره</button>
+
+<input
+ class="search"
+ id="search"
+ placeholder="جست‌وجوی ابزار..."
+ oninput="renderTools()"
+>
+
+<div class="categories" id="categories">
+ <button class="active" onclick="setCategory('all',this)">همه</button>
+ <button onclick="setCategory('image',this)">ادیت عکس</button>
+ <button onclick="setCategory('video',this)">ویدیو</button>
+ <button onclick="setCategory('pdf',this)">PDF</button>
+ <button onclick="setCategory('design',this)">طراحی</button>
+ <button onclick="setCategory('text',this)">متن</button>
 </div>
-<div class="tools-grid" id="grid"></div>
+
+<div class="grid" id="toolsGrid"></div>
+
+<section id="workspace">
+ <div class="toolbox">
+  <div class="tool-head">
+   <h2 id="toolTitle">ابزار</h2>
+   <button class="secondary" onclick="closeTool()">بازگشت</button>
+  </div>
+  <hr>
+  <div id="toolContent"></div>
+ </div>
+</section>
+
 </main>
 
 <footer>
-<div class="logo">ZUNO.</div>
-Everything You Need, In One Place<br>
-© 2026 ZUNO. All rights reserved.
+ <div class="logo">ZU<span>NO</span></div>
+ <p>Everything You Need, In One Place.</p>
+ <small>© 2026 ZUNO</small>
 </footer>
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10101b">
+<meta name="description" content="ZUNO - Free online image, video, PDF and design tools.">
+<title>ZUNO — Everything You Need</title>
+
+<style>
+:root{
+ --bg:#0b0b14;
+ --panel:#151525;
+ --panel2:#202039;
+ --text:#f7f7ff;
+ --muted:#a5a5bd;
+ --accent:#8b6cff;
+ --cyan:#35d6c3;
+ --border:#30304a;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Tahoma,sans-serif;
+ line-height:1.6;
+}
+header{
+ position:sticky;
+ top:0;
+ z-index:10;
+ padding:16px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#10101bee;
+ border-bottom:1px solid var(--border);
+ backdrop-filter:blur(12px);
+}
+.logo{
+ font-size:29px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+.logo span{color:var(--accent)}
+button{
+ border:0;
+ border-radius:12px;
+ padding:12px 17px;
+ background:var(--accent);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{filter:brightness(1.15)}
+button.secondary{
+ background:var(--panel2);
+ border:1px solid var(--border);
+}
+.hero{
+ text-align:center;
+ padding:65px 15px 40px;
+}
+.hero h1{
+ font-size:clamp(32px,6vw,58px);
+ margin:0 0 12px;
+}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted)}
+.container{
+ max-width:1150px;
+ margin:auto;
+ padding:20px;
+}
+.search{
+ width:100%;
+ padding:16px;
+ border-radius:14px;
+ border:1px solid var(--border);
+ background:var(--panel);
+ color:white;
+ font-size:16px;
+ outline:none;
+ margin:15px 0 22px;
+}
+.categories{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-bottom:22px;
+}
+.categories button{
+ background:var(--panel2);
+}
+.categories button.active{
+ background:var(--accent);
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+ gap:15px;
+}
+.card{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:21px;
+ cursor:pointer;
+ transition:.2s;
+}
+.card:hover{
+ transform:translateY(-4px);
+ border-color:var(--accent);
+}
+.card .icon{font-size:34px}
+.card h3{margin:8px 0 4px}
+.card p{
+ color:var(--muted);
+ font-size:13px;
+ margin:0;
+}
+#workspace{
+ display:none;
+ margin:25px 0 45px;
+}
+.toolbox{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:19px;
+ padding:22px;
+}
+.tool-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+}
+.field{margin:15px 0}
+label{
+ display:block;
+ color:var(--muted);
+ font-size:14px;
+ margin-bottom:7px;
+}
+input[type="text"],
+input[type="number"],
+select,
+textarea{
+ width:100%;
+ padding:13px;
+ border-radius:11px;
+ border:1px solid var(--border);
+ background:#10101b;
+ color:white;
+ font-size:15px;
+}
+input[type="file"]{
+ max-width:100%;
+ color:var(--muted);
+}
+input[type="range"]{
+ width:100%;
+ accent-color:var(--accent);
+}
+input[type="color"]{
+ width:100%;
+ height:43px;
+ border:0;
+ background:transparent;
+}
+.row{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:13px;
+}
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:17px;
+}
+.preview{
+ display:block;
+ max-width:100%;
+ max-height:430px;
+ margin:18px auto;
+ border-radius:12px;
+ background:#080810;
+}
+.note{
+ color:var(--muted);
+ font-size:13px;
+}
+.result{
+ color:var(--cyan);
+ margin-top:15px;
+ overflow-wrap:anywhere;
+}
+hr{
+ border:0;
+ border-top:1px solid var(--border);
+ margin:20px 0;
+}
+footer{
+ text-align:center;
+ color:var(--muted);
+ padding:35px 15px;
+ border-top:1px solid var(--border);
+}
+.hidden{display:none!important}
+@media(max-width:600px){
+ header{padding:13px 4%}
+ .container{padding:13px}
+ .toolbox{padding:15px}
+ .hero{padding-top:40px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">ZU<span>NO</span></div>
+ <button class="secondary" id="langBtn" onclick="toggleLanguage()">English</button>
+</header>
+
+<section class="hero">
+ <h1 id="heroTitle">همه ابزارها، <span>یک‌جا</span></h1>
+ <p id="heroSub">ابزارهای رایگان برای عکس، ویدیو، PDF و طراحی</p>
+</section>
+
+<main class="container">
+
+<input
+ class="search"
+ id="search"
+ placeholder="جست‌وجوی ابزار..."
+ oninput="renderTools()"
+>
+
+<div class="categories" id="categories">
+ <button class="active" onclick="setCategory('all',this)">همه</button>
+ <button onclick="setCategory('image',this)">ادیت عکس</button>
+ <button onclick="setCategory('video',this)">ویدیو</button>
+ <button onclick="setCategory('pdf',this)">PDF</button>
+ <button onclick="setCategory('design',this)">طراحی</button>
+ <button onclick="setCategory('text',this)">متن</button>
+</div>
+
+<div class="grid" id="toolsGrid"></div>
+
+<section id="workspace">
+ <div class="toolbox">
+  <div class="tool-head">
+   <h2 id="toolTitle">ابزار</h2>
+   <button class="secondary" onclick="closeTool()">بازگشت</button>
+  </div>
+  <hr>
+  <div id="toolContent"></div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="logo">ZU<span>NO</span></div>
+ <p>Everything You Need, In One Place.</p>
+ <small>© 2026 ZUNO</small>
+</footer>
 <script>
-const tools=[
-["imagepdf","📄","عکس به PDF","file"],
-["pdfimage","📑","PDF به عکس","file"],
-["mergepdf","📚","ادغام PDF","file"],
-["optimizepdf","🗜️","بازسازی PDF","file"],
-["compress","🖼️","فشرده‌سازی عکس","image"],
-["resize","📐","تغییر اندازه عکس","image"],
-["convert","🔄","تبدیل فرمت عکس","image"],
-["qr","🔳","ساخت QR Code","utility"],
-["password","🔐","ساخت رمز عبور","text"],
-["counter","📝","شمارش کلمات","text"],
-["units","📏","تبدیل واحد","utility"],
-["calculator","🧮","ماشین حساب","utility"],
-["timer","⏱️","تایمر و کرنومتر","utility"]
-];
-let category="all",english=false;
-function tr(fa,en){return english?en:fa}
-function setCat(c,b){category=c;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");render()}
-function render(){
-let q=document.getElementById("search").value.toLowerCase();
-document.getElementById("grid").innerHTML=tools.filter(t=>(category==="all"||t[3]===category)&&t[2].toLowerCase().includes(q)).map(t=>`
-<article class="card" id="card-${t[0]}">
-<button class="favorite" onclick="this.textContent=this.textContent==='☆'?'★':'☆'">☆</button>
-<div class="tool-icon">${t[1]}</div>
-<h3>${english?toolEnglish(t[0]):t[2]}</h3>
-<p>${english?"Free online tool":"ابزار آنلاین رایگان"}</p>
-<button class="open-tool" onclick="openTool('${t[0]}')">${tr("باز کردن ابزار ←","Open Tool →")}</button>
-<div class="tool-area">${toolHTML(t[0])}</div>
-</article>`).join("");
+/* VIDEO TOOLS */
+
+let activeVideoURL=null;
+
+function videoTool(){
+ $("toolContent").innerHTML=`
+ ${fileInput("video/*")}
+ <video id="videoPreview" class="preview" controls playsinline style="width:100%"></video>
+
+ <div class="row">
+  <div class="field">
+   <label>سرعت پخش</label>
+   <select id="videoSpeed">
+    <option value="0.5">0.5x</option>
+    <option value="1" selected>1x</option>
+    <option value="1.5">1.5x</option>
+    <option value="2">2x</option>
+   </select>
+  </div>
+  <div class="field">
+   <label>شروع برش (ثانیه)</label>
+   <input id="videoStart" type="number" min="0" value="0">
+  </div>
+  <div class="field">
+   <label>پایان برش (ثانیه)</label>
+   <input id="videoEnd" type="number" min="0" value="10">
+  </div>
+ </div>
+
+ <div class="actions">
+  <button id="videoMute" class="secondary">قطع صدا</button>
+  <button id="videoExport">برش و خروجی WebM</button>
+ </div>
+ <div id="videoStatus" class="result"></div>
+ <p class="note">خروجی ویدیو به قابلیت‌های مرورگر و گوشی وابسته است. هنگام خروجی گرفتن صفحه را باز نگه دار.</p>
+ `;
+
+ const v=$("videoPreview");
+
+ $("toolFile").onchange=e=>{
+  const f=e.target.files[0];
+  if(!f)return;
+  if(activeVideoURL)URL.revokeObjectURL(activeVideoURL);
+  activeVideoURL=URL.createObjectURL(f);
+  v.src=activeVideoURL;
+  $("videoStatus").textContent="";
+ };
+
+ $("videoSpeed").onchange=()=>{
+  v.playbackRate=Number($("videoSpeed").value);
+ };
+
+ $("videoMute").onclick=()=>{
+  v.muted=!v.muted;
+  $("videoMute").textContent=v.muted?"فعال کردن صدا":"قطع صدا";
+ };
+
+ v.onloadedmetadata=()=>{
+  $("videoEnd").value=Math.floor(v.duration);
+  $("videoEnd").max=v.duration;
+  $("videoStart").max=v.duration;
+ };
+
+ $("videoExport").onclick=exportVideoClip;
 }
-function toolEnglish(id){
-const names={imagepdf:"Image to PDF",pdfimage:"PDF to Images",mergepdf:"Merge PDFs",optimizepdf:"Rebuild PDF",compress:"Compress Image",resize:"Resize Image",convert:"Image Converter",qr:"QR Generator",password:"Password Generator",counter:"Word Counter",units:"Unit Converter",calculator:"Calculator",timer:"Timer & Stopwatch"};
-return names[id];
+
+async function exportVideoClip(){
+ const v=$("videoPreview");
+ if(!v.src||!Number.isFinite(v.duration)){
+  alert("ابتدا یک ویدیو انتخاب کن.");
+  return;
+ }
+
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){
+  alert("مرورگر این قابلیت خروجی ویدیو را پشتیبانی نمی‌کند.");
+  return;
+ }
+
+ const start=Number($("videoStart").value);
+ const end=Number($("videoEnd").value);
+
+ if(!Number.isFinite(start)||!Number.isFinite(end)||
+    start<0||end<=start||end>v.duration){
+  alert("زمان شروع و پایان معتبر نیست.");
+  return;
+ }
+
+ const canvas=document.createElement("canvas");
+ canvas.width=v.videoWidth;
+ canvas.height=v.videoHeight;
+
+ if(!canvas.width||!canvas.height){
+  alert("ابعاد ویدیو قابل خواندن نیست.");
+  return;
+ }
+
+ const ctx=canvas.getContext("2d");
+ const stream=canvas.captureStream(25);
+
+ try{
+  if(typeof v.captureStream==="function"){
+   const originalStream=v.captureStream();
+   originalStream.getAudioTracks().forEach(track=>stream.addTrack(track));
+  }
+ }catch(e){}
+
+ let mime="video/webm";
+ if(MediaRecorder.isTypeSupported("video/webm;codecs=vp9")){
+  mime="video/webm;codecs=vp9";
+ }else if(MediaRecorder.isTypeSupported("video/webm;codecs=vp8")){
+  mime="video/webm;codecs=vp8";
+ }else if(!MediaRecorder.isTypeSupported(mime)){
+  alert("فرمت WebM در این مرورگر پشتیبانی نمی‌شود.");
+  return;
+ }
+
+ let recorder;
+ try{
+  recorder=new MediaRecorder(stream,{mimeType:mime});
+ }catch(e){
+  alert("ساخت خروجی در این مرورگر ممکن نیست.");
+  return;
+ }
+
+ const chunks=[];
+ let finished=false;
+
+ recorder.ondataavailable=e=>{
+  if(e.data&&e.data.size)chunks.push(e.data);
+ };
+
+ recorder.onerror=()=>{
+  $("videoStatus").textContent="هنگام ساخت ویدیو خطا رخ داد.";
+ };
+
+ recorder.onstop=()=>{
+  if(finished)return;
+  finished=true;
+
+  stream.getTracks().forEach(t=>t.stop());
+
+  if(!chunks.length){
+   $("videoStatus").textContent="خروجی ساخته نشد.";
+   return;
+  }
+
+  const blob=new Blob(chunks,{type:"video/webm"});
+  downloadBlob(blob,"zuno-video.webm");
+  $("videoStatus").textContent="خروجی آماده شد.";
+  v.pause();
+ };
+
+ $("videoStatus").textContent="در حال آماده‌سازی...";
+ v.pause();
+ v.currentTime=start;
+
+ try{
+  await new Promise((resolve,reject)=>{
+   const timeout=setTimeout(()=>reject(new Error("seek timeout")),10000);
+   v.onseeked=()=>{
+    clearTimeout(timeout);
+    resolve();
+   };
+  });
+
+  recorder.start();
+
+  let animationId;
+
+  function drawFrame(){
+   if(recorder.state!=="recording")return;
+   try{ctx.drawImage(v,0,0,canvas.width,canvas.height)}catch(e){}
+   animationId=requestAnimationFrame(drawFrame);
+  }
+
+  drawFrame();
+
+  v.playbackRate=1;
+  await v.play();
+
+  const stopTimer=setInterval(()=>{
+   if(v.currentTime>=end||v.ended){
+    clearInterval(stopTimer);
+    cancelAnimationFrame(animationId);
+    v.pause();
+    if(recorder.state==="recording")recorder.stop();
+   }
+  },100);
+
+ }catch(e){
+  if(recorder.state==="recording")recorder.stop();
+  $("videoStatus").textContent="پخش یا خروجی ویدیو ناموفق بود.";
+ }
 }
-function openTool(id){
-let c=document.getElementById("card-"+id);
-if(c)c.classList.toggle("expanded");
+
+
+/* PDF TOOLS */
+
+function pdfImageTool(){
+ $("toolContent").innerHTML=`
+ ${fileInput("image/*",true)}
+ <button id="makePDF">ساخت PDF و دانلود</button>
+ <div id="pdfStatus" class="result"></div>
+ <p class="note">هر عکس در یک صفحه PDF قرار می‌گیرد.</p>
+ `;
+
+ $("makePDF").onclick=async()=>{
+  const files=[...$("toolFile").files];
+  if(!files.length)return alert("حداقل یک عکس انتخاب کن.");
+
+  if(!window.jspdf){
+   alert("کتابخانه PDF بارگذاری نشده است. اینترنت را بررسی کن.");
+   return;
+  }
+
+  try{
+   const {jsPDF}=window.jspdf;
+   let pdf=null;
+
+   for(let i=0;i<files.length;i++){
+    const data=await fileToDataURL(files[i]);
+    const img=await loadImage(files[i]);
+
+    const orientation=img.width>img.height?"landscape":"portrait";
+
+    if(!pdf){
+     pdf=new jsPDF({orientation,unit:"pt",format:"a4"});
+    }else{
+     pdf.addPage("a4",orientation);
+    }
+
+    const pageW=pdf.internal.pageSize.getWidth();
+    const pageH=pdf.internal.pageSize.getHeight();
+
+    const scale=Math.min(
+     (pageW-40)/img.width,
+     (pageH-40)/img.height
+    );
+
+    const w=img.width*scale;
+    const h=img.height*scale;
+
+    const mime=files[i].type==="image/png"?"PNG":"JPEG";
+
+    pdf.addImage(data,mime,(pageW-w)/2,(pageH-h)/2,w,h);
+   }
+
+   pdf.save("zuno-images.pdf");
+   $("pdfStatus").textContent="PDF با موفقیت ساخته شد.";
+
+  }catch(e){
+   $("pdfStatus").textContent="ساخت PDF ناموفق بود. عکس دیگری امتحان کن.";
+  }
+ };
 }
-function toggleTheme(){document.body.classList.toggle("light")}
-function toggleLanguage(){english=!english;document.documentElement.lang=english?"en":"fa";document.documentElement.dir=english?"ltr":"rtl";document.getElementById("langBtn").textContent=english?"FA":"EN";render()}
 
-function toolHTML(id){
-switch(id){
-case "imagepdf":return `<input type="file" id="f-imagepdf" accept="image/*" multiple><button class="action" onclick="imagePDF()">ساخت PDF</button><div id="r-imagepdf" class="result"></div>`;
-case "pdfimage":return `<input type="file" id="f-pdfimage" accept="application/pdf"><button class="action" onclick="pdfImage()">تبدیل صفحات</button><div id="r-pdfimage" class="result"></div>`;
-case "mergepdf":return `<input type="file" id="f-mergepdf" accept="application/pdf" multiple><button class="action" onclick="mergePDF()">ادغام فایل‌ها</button><div id="r-mergepdf" class="result"></div>`;
-case "optimizepdf":return `<input type="file" id="f-optimizepdf" accept="application/pdf"><button class="action" onclick="rebuildPDF()">بازسازی PDF</button><div id="r-optimizepdf" class="result"></div>`;
-case "compress":return `<input type="file" id="f-compress" accept="image/*"><label>کیفیت خروجی</label><input id="quality" type="range" min="10" max="95" value="70"><button class="action" onclick="imageAction('compress')">فشرده‌سازی</button><div id="r-compress" class="result"></div>`;
-case "resize":return `<input type="file" id="f-resize" accept="image/*"><input id="width" type="number" placeholder="عرض"><input id="height" type="number" placeholder="ارتفاع"><button class="action" onclick="imageAction('resize')">تغییر اندازه</button><div id="r-resize" class="result"></div>`;
-case "convert":return `<input type="file" id="f-convert" accept="image/*"><select id="format"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option></select><button class="action" onclick="imageAction('convert')">تبدیل فرمت</button><div id="r-convert" class="result"></div>`;
-case "qr":return `<input id="qrtext" placeholder="متن یا لینک"><button class="action" onclick="qr()">ساخت QR</button><div id="r-qr" class="result"></div>`;
-case "password":return `<input id="plen" type="number" min="6" max="64" value="16"><button class="action" onclick="password()">ساخت رمز</button><div id="r-password" class="result"></div>`;
-case "counter":return `<textarea id="words" oninput="countWords()" placeholder="متنت را بنویس..."></textarea><div id="r-counter" class="result"></div>`;
-case "units":return `<select id="utype" onchange="unitOptions()"><option value="length">طول</option><option value="weight">وزن</option><option value="temp">دما</option></select><input id="uvalue" type="number" value="1"><select id="ufrom"></select><select id="uto"></select><button class="action" onclick="convertUnit()">تبدیل</button><div id="r-units" class="result"></div>`;
-case "calculator":return `<input id="screen" value="0" readonly><div class="calc-grid">${["7","8","9","÷","4","5","6","×","1","2","3","-","0",".","C","+","(",")","⌫","="].map(x=>`<button onclick="calc('${x}')">${x}</button>`).join("")}</div>`;
-case "timer":return `<div id="timerDisplay" class="timer-display">00:00</div><input id="seconds" type="number" value="60"><button class="action" onclick="startTimer()">شروع تایمر</button><button class="action secondary" onclick="stopTimer()">توقف</button><div id="stopwatch" class="timer-display">00:00</div><button class="action" onclick="startWatch()">شروع کرنومتر</button><button class="action secondary" onclick="stopWatch()">توقف کرنومتر</button>`;
-}
+function fileToDataURL(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=()=>reject(reader.error);
+  reader.readAsDataURL(file);
+ });
 }
 
-function result(id,text){document.getElementById("r-"+id).textContent=text}
-function download(blob,name){let a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
-function file(id){return document.getElementById("f-"+id).files[0]}
-function loadImg(f){return new Promise((ok,no)=>{let i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=no;i.src=u})}
-function canvasBlob(c,type,q){return new Promise(ok=>c.toBlob(ok,type,q))}
+function mergeTool(){
+ $("toolContent").innerHTML=`
+ ${fileInput(".pdf",true)}
+ <button id="mergePDF">ادغام فایل‌ها</button>
+ <div id="mergeStatus" class="result"></div>
+ `;
 
-async function imagePDF(){
-try{let fs=[...document.getElementById("f-imagepdf").files];if(!fs.length)return alert("عکس انتخاب کن");
-let {jsPDF}=window.jspdf,p=new jsPDF();
-for(let n=0;n<fs.length;n++){let i=await loadImg(fs[n]),c=document.createElement("canvas");c.width=i.width;c.height=i.height;c.getContext("2d").drawImage(i,0,0);if(n)p.addPage();let w=p.internal.pageSize.getWidth(),h=p.internal.pageSize.getHeight(),s=Math.min(w/i.width,h/i.height);p.addImage(c.toDataURL("image/jpeg"),"JPEG",0,0,i.width*s,i.height*s)}
-p.save("ZUNO.pdf");result("imagepdf","PDF ساخته شد")}catch(e){result("imagepdf","خطا در ساخت PDF")}}
-async function pdfImage(){
-try{let f=file("pdfimage");if(!f)return alert("فایل انتخاب کن");let p=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,b=document.getElementById("r-pdfimage");b.innerHTML="";
-for(let n=1;n<=p.numPages;n++){let page=await p.getPage(n),v=page.getViewport({scale:1.5}),c=document.createElement("canvas");c.width=v.width;c.height=v.height;await page.render({canvasContext:c.getContext("2d"),viewport:v}).promise;let blob=await canvasBlob(c,"image/png"),a=document.createElement("a");a.textContent="دانلود صفحه "+n;a.className="result";a.href=URL.createObjectURL(blob);a.download="page-"+n+".png";b.appendChild(a);b.appendChild(document.createElement("br"))}
-}catch(e){result("pdfimage","تبدیل ناموفق بود")}}
-async function mergePDF(){
-try{let fs=[...document.getElementById("f-mergepdf").files];if(fs.length<2)return alert("حداقل دو فایل انتخاب کن");let out=await PDFLib.PDFDocument.create();for(let f of fs){let p=await PDFLib.PDFDocument.load(await f.arrayBuffer()),pages=await out.copyPages(p,p.getPageIndices());pages.forEach(x=>out.addPage(x))}download(new Blob([await out.save()],{type:"application/pdf"}),"ZUNO-merged.pdf");result("mergepdf","فایل‌ها ادغام شدند")}catch(e){result("mergepdf","ادغام ناموفق بود")}}
-async function rebuildPDF(){try{let f=file("optimizepdf");if(!f)return alert("فایل انتخاب کن");let p=await PDFLib.PDFDocument.load(await f.arrayBuffer());download(new Blob([await p.save()],{type:"application/pdf"}),"ZUNO.pdf");result("optimizepdf","PDF بازسازی شد")}catch(e){result("optimizepdf","خطا")}}
+ $("mergePDF").onclick=async()=>{
+  const files=[...$("toolFile").files];
+  if(files.length<2)return alert("حداقل دو PDF انتخاب کن.");
 
-async function imageAction(mode){
-try{let f=file(mode);if(!f)return alert("عکس انتخاب کن");let i=await loadImg(f),c=document.createElement("canvas"),type="image/png",q=.8;
-c.width=i.width;c.height=i.height;
-if(mode==="resize"){c.width=Number(document.getElementById("width").value);c.height=Number(document.getElementById("height").value);if(!c.width||!c.height)return alert("ابعاد را وارد کن")}
-if(mode==="compress"){type="image/jpeg";q=Number(document.getElementById("quality").value)/100}
-if(mode==="convert")type=document.getElementById("format").value;
-c.getContext("2d").drawImage(i,0,0,c.width,c.height);let b=await canvasBlob(c,type,q);download(b,"ZUNO-image."+type.split("/")[1]);result(mode,"عملیات انجام شد")}
-catch(e){result(mode,"عملیات ناموفق بود")}}
-function qr(){let t=document.getElementById("qrtext").value.trim();if(!t)return alert("متن وارد کن");let b=document.getElementById("r-qr");b.innerHTML="";let i=document.createElement("img");i.width=180;i.src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data="+encodeURIComponent(t);b.appendChild(i)}
-function password(){let n=Math.max(6,Math.min(64,Number(document.getElementById("plen").value)||16)),chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&",v=new Uint32Array(n);crypto.getRandomValues(v);result("password",Array.from(v,x=>chars[x%chars.length]).join(""))}
-function countWords(){let t=document.getElementById("words").value.trim();result("counter","کلمات: "+(t?t.split(/\s+/).length:0)+" | کاراکترها: "+t.length)}
+  if(!window.PDFLib)return alert("کتابخانه PDF بارگذاری نشده است.");
 
-const units={length:{km:1000,m:1,cm:.01,mm:.001,mi:1609.344},weight:{kg:1,g:.001,mg:.000001,lb:.453592,ton:1000},temp:{C:1,F:1,K:1}};
-function unitOptions(){let t=document.getElementById("utype").value,a=document.getElementById("ufrom"),b=document.getElementById("uto");a.innerHTML=b.innerHTML="";Object.keys(units[t]).forEach((x,n)=>{a.add(new Option(x,x));b.add(new Option(x,x))});if(b.options.length>1)b.selectedIndex=1}
-function convertUnit(){let t=document.getElementById("utype").value,v=Number(document.getElementById("uvalue").value),a=document.getElementById("ufrom").value,b=document.getElementById("uto").value,r;if(t==="temp"){let c=a==="C"?v:a==="F"?(v-32)*5/9:v-273.15;r=b==="C"?c:b==="F"?c*9/5+32:c+273.15}else r=v*units[t][a]/units[t][b];result("units",r.toFixed(5)+" "+b)}
-function calc(k){let s=document.getElementById("screen");if(k==="C"){s.value="0";return}if(k==="⌫"){s.value=s.value.slice(0,-1)||"0";return}if(k==="="){try{let x=s.value.replace(/×/g,"*").replace(/÷/g,"/");if(!/^[0-9+\-*/(). ]+$/.test(x))throw 0;let r=Function('"use strict";return ('+x+')')();if(!Number.isFinite(r))throw 0;s.value=r}catch(e){s.value="خطا"}return}s.value=s.value==="0"?k:s.value+k}
+  try{
+   const merged=await PDFLib.PDFDocument.create();
 
-let ti=null,wi=null,remaining=0,watchStart=0,elapsed=0;
-function fmt(ms){return String(Math.floor(ms/60000)).padStart(2,"0")+":"+String(Math.floor(ms%60000/1000)).padStart(2,"0")}
-function startTimer(){stopTimer();remaining=Number(document.getElementById("seconds").value)*1000;if(remaining<=0)return alert("زمان معتبر وارد کن");document.getElementById("timerDisplay").textContent=fmt(remaining);ti=setInterval(()=>{remaining-=1000;document.getElementById("timerDisplay").textContent=fmt(remaining);if(remaining<=0){stopTimer();alert("زمان تمام شد")}},1000)}
-function stopTimer(){clearInterval(ti)}
-function startWatch(){if(wi)return;watchStart=Date.now()-elapsed;wi=setInterval(()=>{elapsed=Date.now()-watchStart;document.getElementById("stopwatch").textContent=fmt(elapsed)},100)}
-function stopWatch(){clearInterval(wi);wi=null}
-render();
+   for(const f of files){
+    const source=await PDFLib.PDFDocument.load(
+     await f.arrayBuffer()
+    );
+
+    const pages=await merged.copyPages(
+     source,source.getPageIndices()
+    );
+
+    pages.forEach(page=>merged.addPage(page));
+   }
+
+   const bytes=await merged.save();
+
+   downloadBlob(
+    new Blob([bytes],{type:"application/pdf"}),
+    "zuno-merged.pdf"
+   );
+
+   $("mergeStatus").textContent="فایل‌ها ادغام شدند.";
+
+  }catch(e){
+   $("mergeStatus").textContent="ادغام ناموفق بود. ممکن است PDF رمزگذاری شده یا خراب باشد.";
+  }
+ };
+}
+
+function splitTool(){
+ $("toolContent").innerHTML=`
+ ${fileInput(".pdf")}
+ <div class="field">
+  <label>شماره صفحه موردنظر</label>
+  <input type="number" id="splitPage" min="1" value="1">
+ </div>
+ <button id="splitPDF">استخراج صفحه و دانلود</button>
+ <div id="splitStatus" class="result"></div>
+ <p class="note">در این ابزار هر بار یک صفحه از PDF جدا می‌شود.</p>
+ `;
+
+ $("splitPDF").onclick=async()=>{
+  const f=$("toolFile").files[0];
+  if(!f)return alert("یک PDF انتخاب کن.");
+  if(!window.PDFLib)return alert("کتابخانه PDF بارگذاری نشده است.");
+
+  try{
+   const source=await PDFLib.PDFDocument.load(
+    await f.arrayBuffer()
+   );
+
+   const pageNumber=Number($("splitPage").value);
+   const count=source.getPageCount();
+
+   if(!Number.isInteger(pageNumber)||pageNumber<1||pageNumber>count){
+    return alert("شماره صفحه معتبر نیست. تعداد صفحات: "+count);
+   }
+
+   const output=await PDFLib.PDFDocument.create();
+   const [page]=await output.copyPages(source,[pageNumber-1]);
+   output.addPage(page);
+
+   const bytes=await output.save();
+
+   downloadBlob(
+    new Blob([bytes],{type:"application/pdf"}),
+    "zuno-page-"+pageNumber+".pdf"
+   );
+
+   $("splitStatus").textContent="صفحه جدا شد.";
+
+  }catch(e){
+   $("splitStatus").textContent="استخراج صفحه ناموفق بود.";
+  }
+ };
+}
+
+
+/* POSTER DESIGN */
+
+function posterTool(){
+ $("toolContent").innerHTML=`
+ <div class="field">
+  <label>عنوان پوستر</label>
+  <input id="posterTitle" type="text" value="YOUR TITLE">
+ </div>
+
+ <div class="field">
+  <label>توضیحات</label>
+  <input id="posterSubtitle" type="text" value="Create something amazing">
+ </div>
+
+ <div class="row">
+  <div class="field">
+   <label>رنگ پس‌زمینه</label>
+   <input id="posterBG" type="color" value="#242044">
+  </div>
+  <div class="field">
+   <label>رنگ نوشته</label>
+   <input id="posterFG" type="color" value="#ffffff">
+  </div>
+ </div>
+
+ ${fileInput("image/*")}
+
+ <div class="actions">
+  <button id="drawPoster">ساخت پوستر</button>
+  <button id="savePoster">دانلود PNG</button>
+ </div>
+
+ <canvas id="posterCanvas" width="1080" height="1350" class="preview"></canvas>
+ `;
+
+ $("posterTitle").oninput=drawPoster;
+ $("posterSubtitle").oninput=drawPoster;
+ $("posterBG").oninput=drawPoster;
+ $("posterFG").oninput=drawPoster;
+
+ $("toolFile").onchange=async e=>{
+  const f=e.target.files[0];
+  if(!f)return;
+
+  try{
+   posterImage=await loadImage(f);
+   drawPoster();
+  }catch(err){
+   alert("خواندن عکس ناموفق بود.");
+  }
+ };
+
+ $("drawPoster").onclick=drawPoster;
+
+ $("savePoster").onclick=()=>{
+  drawPoster();
+  $("posterCanvas").toBlob(blob=>{
+   downloadBlob(blob,"zuno-poster.png");
+  },"image/png");
+ };
+
+ drawPoster();
+}
+
+function drawPoster(){
+ const canvas=$("posterCanvas");
+ if(!canvas)return;
+
+ const ctx=canvas.getContext("2d");
+
+ ctx.fillStyle=$("posterBG").value;
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ if(posterImage){
+  const maxW=960;
+  const maxH=760;
+  const scale=Math.min(
+   maxW/posterImage.width,
+   maxH/posterImage.height
+  );
+
+  const w=posterImage.width*scale;
+  const h=posterImage.height*scale;
+
+  ctx.drawImage(
+   posterImage,
+   (canvas.width-w)/2,
+   100+(maxH-h)/2,
+   w,h
+  );
+ }
+
+ ctx.fillStyle=$("posterFG").value;
+ ctx.textAlign="center";
+ ctx.direction="ltr";
+ ctx.font="bold 76px Arial";
+ ctx.fillText($("posterTitle").value||"YOUR TITLE",540,1030,950);
+
+ ctx.font="36px Arial";
+ ctx.fillText($("posterSubtitle").value||"",540,1110,950);
+
+ ctx.font="bold 30px Arial";
+ ctx.fillText("ZUNO",540,1260);
+}
+
+
+/* TEXT TOOLS */
+
+function wordTool(){
+ $("toolContent").innerHTML=`
+ <div class="field">
+  <label>متن خود را وارد کن</label>
+  <textarea id="wordInput" rows="9" placeholder="متن را اینجا بنویس..."></textarea>
+ </div>
+
+ <div class="row">
+  <div class="card">کلمات: <strong id="wordCount">0</strong></div>
+  <div class="card">کاراکتر: <strong id="charCount">0</strong></div>
+  <div class="card">جملات: <strong id="sentenceCount">0</strong></div>
+ </div>
+ `;
+
+ $("wordInput").oninput=()=>{
+  const text=$("wordInput").value;
+  const trimmed=text.trim();
+
+  $("wordCount").textContent=
+   trimmed?trimmed.split(/\s+/).length:0;
+
+  $("charCount").textContent=text.length;
+
+  $("sentenceCount").textContent=
+   (trimmed.match(/[.!؟?]+/g)||[]).length;
+ };
+}
+
+function caseTool(){
+ $("toolContent").innerHTML=`
+ <div class="field">
+  <label>متن انگلیسی</label>
+  <textarea id="caseInput" rows="8"></textarea>
+ </div>
+
+ <div class="actions">
+  <button id="upperCase">UPPERCASE</button>
+  <button id="lowerCase">lowercase</button>
+  <button id="titleCase">Title Case</button>
+  <button class="secondary" id="copyText">کپی متن</button>
+ </div>
+ `;
+
+ $("upperCase").onclick=()=>{
+  $("caseInput").value=$("caseInput").value.toUpperCase();
+ };
+
+ $("lowerCase").onclick=()=>{
+  $("caseInput").value=$("caseInput").value.toLowerCase();
+ };
+
+ $("titleCase").onclick=()=>{
+  $("caseInput").value=$("caseInput").value
+   .toLowerCase()
+   .replace(/\b\w/g,char=>char.toUpperCase());
+ };
+
+ $("copyText").onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText($("caseInput").value);
+   alert("متن کپی شد.");
+  }catch(e){
+   $("caseInput").select();
+   document.execCommand("copy");
+   alert("متن کپی شد.");
+  }
+ };
+}
+
+
+/* END */
 </script>
 </body>
 </html>
