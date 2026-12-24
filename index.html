@@ -1,1082 +1,471 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10101b">
-<meta name="description" content="ZUNO - Free online image, video, PDF and design tools.">
-<title>ZUNO — Everything You Need</title>
-
+<title>ZUNO - Online Editor</title>
 <style>
-:root{
- --bg:#0b0b14;
- --panel:#151525;
- --panel2:#202039;
- --text:#f7f7ff;
- --muted:#a5a5bd;
- --accent:#8b6cff;
- --cyan:#35d6c3;
- --border:#30304a;
-}
 *{box-sizing:border-box}
-body{
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:Arial,Tahoma,sans-serif;
- line-height:1.6;
-}
-header{
- position:sticky;
- top:0;
- z-index:10;
- padding:16px 5%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- background:#10101bee;
- border-bottom:1px solid var(--border);
- backdrop-filter:blur(12px);
-}
-.logo{
- font-size:29px;
- font-weight:900;
- letter-spacing:2px;
-}
-.logo span{color:var(--accent)}
-button{
- border:0;
- border-radius:12px;
- padding:12px 17px;
- background:var(--accent);
- color:white;
- font-weight:bold;
- cursor:pointer;
-}
-button:hover{filter:brightness(1.15)}
-button.secondary{
- background:var(--panel2);
- border:1px solid var(--border);
-}
-.hero{
- text-align:center;
- padding:65px 15px 40px;
-}
-.hero h1{
- font-size:clamp(32px,6vw,58px);
- margin:0 0 12px;
-}
-.hero h1 span{color:var(--accent)}
-.hero p{color:var(--muted)}
-.container{
- max-width:1150px;
- margin:auto;
- padding:20px;
-}
-.search{
- width:100%;
- padding:16px;
- border-radius:14px;
- border:1px solid var(--border);
- background:var(--panel);
- color:white;
- font-size:16px;
- outline:none;
- margin:15px 0 22px;
-}
-.categories{
- display:flex;
- flex-wrap:wrap;
- gap:9px;
- margin-bottom:22px;
-}
-.categories button{
- background:var(--panel2);
-}
-.categories button.active{
- background:var(--accent);
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
- gap:15px;
-}
-.card{
- background:var(--panel);
- border:1px solid var(--border);
- border-radius:18px;
- padding:21px;
- cursor:pointer;
- transition:.2s;
-}
-.card:hover{
- transform:translateY(-4px);
- border-color:var(--accent);
-}
-.card .icon{font-size:34px}
-.card h3{margin:8px 0 4px}
-.card p{
- color:var(--muted);
- font-size:13px;
- margin:0;
-}
-#workspace{
- display:none;
- margin:25px 0 45px;
-}
-.toolbox{
- background:var(--panel);
- border:1px solid var(--border);
- border-radius:19px;
- padding:22px;
-}
-.tool-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
-}
-.field{margin:15px 0}
-label{
- display:block;
- color:var(--muted);
- font-size:14px;
- margin-bottom:7px;
-}
-input[type="text"],
-input[type="number"],
-select,
-textarea{
- width:100%;
- padding:13px;
- border-radius:11px;
- border:1px solid var(--border);
- background:#10101b;
- color:white;
- font-size:15px;
-}
-input[type="file"]{
- max-width:100%;
- color:var(--muted);
-}
-input[type="range"]{
- width:100%;
- accent-color:var(--accent);
-}
-input[type="color"]{
- width:100%;
- height:43px;
- border:0;
- background:transparent;
-}
-.row{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:13px;
-}
-.actions{
- display:flex;
- flex-wrap:wrap;
- gap:10px;
- margin-top:17px;
-}
-.preview{
- display:block;
- max-width:100%;
- max-height:430px;
- margin:18px auto;
- border-radius:12px;
- background:#080810;
-}
-.note{
- color:var(--muted);
- font-size:13px;
-}
-.result{
- color:var(--cyan);
- margin-top:15px;
- overflow-wrap:anywhere;
-}
-hr{
- border:0;
- border-top:1px solid var(--border);
- margin:20px 0;
-}
-footer{
- text-align:center;
- color:var(--muted);
- padding:35px 15px;
- border-top:1px solid var(--border);
-}
-.hidden{display:none!important}
-@media(max-width:600px){
- header{padding:13px 4%}
- .container{padding:13px}
- .toolbox{padding:15px}
- .hero{padding-top:40px}
-}
+body{margin:0;background:#0b0b16;color:#fff;font-family:Tahoma,Arial,sans-serif}
+header{text-align:center;padding:25px;border-bottom:1px solid #30304a}
+.logo{font-size:38px;font-weight:bold;color:#a78bfa}
+.hero{text-align:center;padding:35px 15px}
+.hero h1{font-size:35px}
+.hero span{color:#a78bfa}
+.hero p,.desc{color:#aaa;line-height:1.9}
+main{max-width:950px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card,.editor{background:#19192d;border:1px solid #343450;border-radius:18px;padding:22px}
+.card h2{margin-top:5px}
+button{background:#8b5cf6;color:white;border:0;padding:13px 18px;border-radius:12px;cursor:pointer;font-size:15px;font-weight:bold}
+button:disabled{opacity:.5}
+.secondary{background:#30304a}
+.editor{display:none;margin-top:25px}
+input,select{width:100%;padding:12px;margin:9px 0;background:#101020;color:white;border:1px solid #444;border-radius:10px}
+label{display:block;margin-top:15px}
+video,img{width:100%;max-height:400px;object-fit:contain;margin:15px 0;background:#080812;border-radius:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.row button{flex:1}
+.status{color:#c4b5fd;margin-top:15px;line-height:1.8}
+footer{text-align:center;color:#888;padding:30px}
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">ZU<span>NO</span></div>
- <button class="secondary" id="langBtn" onclick="toggleLanguage()">English</button>
+<div class="logo">ZUNO</div>
+<p>Everything You Need, In One Place</p>
 </header>
 
 <section class="hero">
- <h1 id="heroTitle">همه ابزارها، <span>یک‌جا</span></h1>
- <p id="heroSub">ابزارهای رایگان برای عکس، ویدیو، PDF و طراحی</p>
+<h1>همه ابزارها، <span>یک‌جا</span></h1>
+<p>ابزارهای رایگان ادیت عکس و ویدیو</p>
 </section>
 
-<main class="container">
+<main>
 
-<input
- class="search"
- id="search"
- placeholder="جست‌وجوی ابزار..."
- oninput="renderTools()"
->
-
-<div class="categories" id="categories">
- <button class="active" onclick="setCategory('all',this)">همه</button>
- <button onclick="setCategory('image',this)">ادیت عکس</button>
- <button onclick="setCategory('video',this)">ویدیو</button>
- <button onclick="setCategory('pdf',this)">PDF</button>
- <button onclick="setCategory('design',this)">طراحی</button>
- <button onclick="setCategory('text',this)">متن</button>
+<div class="grid">
+<div class="card">
+<h2>🎬 ادیت ویدیو</h2>
+<p class="desc">فیلتر، تنظیم رنگ، سرعت، برش و خروجی MP4</p>
+<button onclick="showEditor('videoEditor')">شروع ادیت</button>
 </div>
 
-<div class="grid" id="toolsGrid"></div>
+<div class="card">
+<h2>🖼️ ادیت عکس</h2>
+<p class="desc">فیلترهای زیبا و تنظیم رنگ عکس</p>
+<button onclick="showEditor('imageEditor')">شروع ادیت</button>
+</div>
 
-<section id="workspace">
- <div class="toolbox">
-  <div class="tool-head">
-   <h2 id="toolTitle">ابزار</h2>
-   <button class="secondary" onclick="closeTool()">بازگشت</button>
-  </div>
-  <hr>
-  <div id="toolContent"></div>
- </div>
+<div class="card">
+<h2>📄 عکس به PDF</h2>
+<p class="desc">تبدیل عکس به فایل PDF</p>
+<button onclick="showEditor('pdfEditor')">تبدیل عکس</button>
+</div>
+</div>
+
+<section class="editor" id="videoEditor">
+<h2>🎬 ZUNO Video Studio</h2>
+
+<input type="file" id="videoInput" accept="video/*">
+
+<video id="video" controls playsinline></video>
+
+<label>فیلتر ویدیویی</label>
+<select id="preset">
+<option value="none">بدون فیلتر</option>
+<option value="gray">سیاه و سفید</option>
+<option value="vintage">وینتیج</option>
+<option value="cinema">سینمایی</option>
+<option value="warm">گرم</option>
+<option value="cool">سرد</option>
+<option value="vivid">رنگ زنده</option>
+<option value="noir">نوآر</option>
+</select>
+
+<label>روشنایی</label>
+<input type="range" id="brightness" min="-0.5" max="0.5" step="0.01" value="0">
+
+<label>کنتراست</label>
+<input type="range" id="contrast" min="0.5" max="2" step="0.05" value="1">
+
+<label>اشباع رنگ</label>
+<input type="range" id="saturation" min="0" max="2" step="0.05" value="1">
+
+<label>سرعت ویدیو</label>
+<select id="speed">
+<option value="0.5">نیم سرعت</option>
+<option value="0.75">آهسته</option>
+<option value="1" selected>عادی</option>
+<option value="1.25">۱.۲۵ برابر</option>
+<option value="1.5">۱.۵ برابر</option>
+<option value="2">۲ برابر</option>
+</select>
+
+<label>شروع برش (ثانیه)</label>
+<input type="number" id="startTime" min="0" value="0">
+
+<label>پایان برش (ثانیه)</label>
+<input type="number" id="endTime" min="0" placeholder="مدت کامل ویدیو">
+
+<div class="row">
+<button class="secondary" onclick="resetVideo()">بازنشانی</button>
+<button onclick="exportMP4()" id="exportButton">دانلود MP4</button>
+</div>
+
+<p class="desc">
+پردازش ویدیو در مرورگر انجام می‌شود.
+برای خروجی گرفتن، هنگام پردازش صفحه را نبند.
+</p>
+
+<div class="status" id="videoStatus"></div>
+</section>
+
+<section class="editor" id="imageEditor">
+<h2>🖼️ ZUNO Photo Studio</h2>
+<input type="file" id="imageInput" accept="image/*">
+<img id="photo" alt="پیش‌نمایش عکس">
+
+<label>فیلتر عکس</label>
+<select id="imageFilter">
+<option value="none">عادی</option>
+<option value="grayscale(1)">سیاه و سفید</option>
+<option value="sepia(1)">وینتیج</option>
+<option value="contrast(1.3) saturate(1.5)">رنگ زنده</option>
+<option value="brightness(1.2)">روشن</option>
+<option value="saturate(.6) contrast(1.2)">سینمایی</option>
+</select>
+
+<div class="row">
+<button onclick="downloadPhoto()">دانلود عکس</button>
+</div>
+</section>
+
+<section class="editor" id="pdfEditor">
+<h2>📄 تبدیل عکس به PDF</h2>
+<input type="file" id="pdfInput" accept="image/*">
+<button onclick="makePDF()">ساخت PDF</button>
+<div class="status" id="pdfStatus"></div>
 </section>
 
 </main>
 
 <footer>
- <div class="logo">ZU<span>NO</span></div>
- <p>Everything You Need, In One Place.</p>
- <small>© 2026 ZUNO</small>
+<div class="logo">ZUNO</div>
+Everything You Need, In One Place
 </footer>
 
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10101b">
-<meta name="description" content="ZUNO - Free online image, video, PDF and design tools.">
-<title>ZUNO — Everything You Need</title>
+<script type="module">
 
-<style>
-:root{
- --bg:#0b0b14;
- --panel:#151525;
- --panel2:#202039;
- --text:#f7f7ff;
- --muted:#a5a5bd;
- --accent:#8b6cff;
- --cyan:#35d6c3;
- --border:#30304a;
-}
-*{box-sizing:border-box}
-body{
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:Arial,Tahoma,sans-serif;
- line-height:1.6;
-}
-header{
- position:sticky;
- top:0;
- z-index:10;
- padding:16px 5%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- background:#10101bee;
- border-bottom:1px solid var(--border);
- backdrop-filter:blur(12px);
-}
-.logo{
- font-size:29px;
- font-weight:900;
- letter-spacing:2px;
-}
-.logo span{color:var(--accent)}
-button{
- border:0;
- border-radius:12px;
- padding:12px 17px;
- background:var(--accent);
- color:white;
- font-weight:bold;
- cursor:pointer;
-}
-button:hover{filter:brightness(1.15)}
-button.secondary{
- background:var(--panel2);
- border:1px solid var(--border);
-}
-.hero{
- text-align:center;
- padding:65px 15px 40px;
-}
-.hero h1{
- font-size:clamp(32px,6vw,58px);
- margin:0 0 12px;
-}
-.hero h1 span{color:var(--accent)}
-.hero p{color:var(--muted)}
-.container{
- max-width:1150px;
- margin:auto;
- padding:20px;
-}
-.search{
- width:100%;
- padding:16px;
- border-radius:14px;
- border:1px solid var(--border);
- background:var(--panel);
- color:white;
- font-size:16px;
- outline:none;
- margin:15px 0 22px;
-}
-.categories{
- display:flex;
- flex-wrap:wrap;
- gap:9px;
- margin-bottom:22px;
-}
-.categories button{
- background:var(--panel2);
-}
-.categories button.active{
- background:var(--accent);
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
- gap:15px;
-}
-.card{
- background:var(--panel);
- border:1px solid var(--border);
- border-radius:18px;
- padding:21px;
- cursor:pointer;
- transition:.2s;
-}
-.card:hover{
- transform:translateY(-4px);
- border-color:var(--accent);
-}
-.card .icon{font-size:34px}
-.card h3{margin:8px 0 4px}
-.card p{
- color:var(--muted);
- font-size:13px;
- margin:0;
-}
-#workspace{
- display:none;
- margin:25px 0 45px;
-}
-.toolbox{
- background:var(--panel);
- border:1px solid var(--border);
- border-radius:19px;
- padding:22px;
-}
-.tool-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
-}
-.field{margin:15px 0}
-label{
- display:block;
- color:var(--muted);
- font-size:14px;
- margin-bottom:7px;
-}
-input[type="text"],
-input[type="number"],
-select,
-textarea{
- width:100%;
- padding:13px;
- border-radius:11px;
- border:1px solid var(--border);
- background:#10101b;
- color:white;
- font-size:15px;
-}
-input[type="file"]{
- max-width:100%;
- color:var(--muted);
-}
-input[type="range"]{
- width:100%;
- accent-color:var(--accent);
-}
-input[type="color"]{
- width:100%;
- height:43px;
- border:0;
- background:transparent;
-}
-.row{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:13px;
-}
-.actions{
- display:flex;
- flex-wrap:wrap;
- gap:10px;
- margin-top:17px;
-}
-.preview{
- display:block;
- max-width:100%;
- max-height:430px;
- margin:18px auto;
- border-radius:12px;
- background:#080810;
-}
-.note{
- color:var(--muted);
- font-size:13px;
-}
-.result{
- color:var(--cyan);
- margin-top:15px;
- overflow-wrap:anywhere;
-}
-hr{
- border:0;
- border-top:1px solid var(--border);
- margin:20px 0;
-}
-footer{
- text-align:center;
- color:var(--muted);
- padding:35px 15px;
- border-top:1px solid var(--border);
-}
-.hidden{display:none!important}
-@media(max-width:600px){
- header{padding:13px 4%}
- .container{padding:13px}
- .toolbox{padding:15px}
- .hero{padding-top:40px}
-}
-</style>
-</head>
+import { FFmpeg } from
+'https://esm.sh/@ffmpeg/ffmpeg@0.12.10';
 
-<body>
+import { toBlobURL } from
+'https://esm.sh/@ffmpeg/util@0.12.1';
 
-<header>
- <div class="logo">ZU<span>NO</span></div>
- <button class="secondary" id="langBtn" onclick="toggleLanguage()">English</button>
-</header>
+const $ = id => document.getElementById(id);
 
-<section class="hero">
- <h1 id="heroTitle">همه ابزارها، <span>یک‌جا</span></h1>
- <p id="heroSub">ابزارهای رایگان برای عکس، ویدیو، PDF و طراحی</p>
-</section>
-
-<main class="container">
-
-<input
- class="search"
- id="search"
- placeholder="جست‌وجوی ابزار..."
- oninput="renderTools()"
->
-
-<div class="categories" id="categories">
- <button class="active" onclick="setCategory('all',this)">همه</button>
- <button onclick="setCategory('image',this)">ادیت عکس</button>
- <button onclick="setCategory('video',this)">ویدیو</button>
- <button onclick="setCategory('pdf',this)">PDF</button>
- <button onclick="setCategory('design',this)">طراحی</button>
- <button onclick="setCategory('text',this)">متن</button>
-</div>
-
-<div class="grid" id="toolsGrid"></div>
-
-<section id="workspace">
- <div class="toolbox">
-  <div class="tool-head">
-   <h2 id="toolTitle">ابزار</h2>
-   <button class="secondary" onclick="closeTool()">بازگشت</button>
-  </div>
-  <hr>
-  <div id="toolContent"></div>
- </div>
-</section>
-
-</main>
-
-<footer>
- <div class="logo">ZU<span>NO</span></div>
- <p>Everything You Need, In One Place.</p>
- <small>© 2026 ZUNO</small>
-</footer>
-<script>
-/* VIDEO TOOLS */
-
-let activeVideoURL=null;
-
-function videoTool(){
- $("toolContent").innerHTML=`
- ${fileInput("video/*")}
- <video id="videoPreview" class="preview" controls playsinline style="width:100%"></video>
-
- <div class="row">
-  <div class="field">
-   <label>سرعت پخش</label>
-   <select id="videoSpeed">
-    <option value="0.5">0.5x</option>
-    <option value="1" selected>1x</option>
-    <option value="1.5">1.5x</option>
-    <option value="2">2x</option>
-   </select>
-  </div>
-  <div class="field">
-   <label>شروع برش (ثانیه)</label>
-   <input id="videoStart" type="number" min="0" value="0">
-  </div>
-  <div class="field">
-   <label>پایان برش (ثانیه)</label>
-   <input id="videoEnd" type="number" min="0" value="10">
-  </div>
- </div>
-
- <div class="actions">
-  <button id="videoMute" class="secondary">قطع صدا</button>
-  <button id="videoExport">برش و خروجی WebM</button>
- </div>
- <div id="videoStatus" class="result"></div>
- <p class="note">خروجی ویدیو به قابلیت‌های مرورگر و گوشی وابسته است. هنگام خروجی گرفتن صفحه را باز نگه دار.</p>
- `;
-
- const v=$("videoPreview");
-
- $("toolFile").onchange=e=>{
-  const f=e.target.files[0];
-  if(!f)return;
-  if(activeVideoURL)URL.revokeObjectURL(activeVideoURL);
-  activeVideoURL=URL.createObjectURL(f);
-  v.src=activeVideoURL;
-  $("videoStatus").textContent="";
- };
-
- $("videoSpeed").onchange=()=>{
-  v.playbackRate=Number($("videoSpeed").value);
- };
-
- $("videoMute").onclick=()=>{
-  v.muted=!v.muted;
-  $("videoMute").textContent=v.muted?"فعال کردن صدا":"قطع صدا";
- };
-
- v.onloadedmetadata=()=>{
-  $("videoEnd").value=Math.floor(v.duration);
-  $("videoEnd").max=v.duration;
-  $("videoStart").max=v.duration;
- };
-
- $("videoExport").onclick=exportVideoClip;
+function showEditor(id){
+document.querySelectorAll('.editor').forEach(e=>{
+e.style.display='none';
+});
+$(id).style.display='block';
+$(id).scrollIntoView({behavior:'smooth'});
 }
 
-async function exportVideoClip(){
- const v=$("videoPreview");
- if(!v.src||!Number.isFinite(v.duration)){
-  alert("ابتدا یک ویدیو انتخاب کن.");
-  return;
- }
+let ffmpeg;
+let loaded=false;
+let videoURL=null;
 
- if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){
-  alert("مرورگر این قابلیت خروجی ویدیو را پشتیبانی نمی‌کند.");
-  return;
- }
+async function loadFFmpeg(){
+if(loaded)return;
 
- const start=Number($("videoStart").value);
- const end=Number($("videoEnd").value);
+$('videoStatus').textContent='در حال آماده‌سازی موتور پردازش ویدیو...';
 
- if(!Number.isFinite(start)||!Number.isFinite(end)||
-    start<0||end<=start||end>v.duration){
-  alert("زمان شروع و پایان معتبر نیست.");
-  return;
- }
+ffmpeg=new FFmpeg();
 
- const canvas=document.createElement("canvas");
- canvas.width=v.videoWidth;
- canvas.height=v.videoHeight;
+ffmpeg.on('progress',({progress})=>{
+$('videoStatus').textContent=
+'در حال پردازش: '+Math.round(progress*100)+'٪';
+});
 
- if(!canvas.width||!canvas.height){
-  alert("ابعاد ویدیو قابل خواندن نیست.");
-  return;
- }
+const base='https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd';
 
- const ctx=canvas.getContext("2d");
- const stream=canvas.captureStream(25);
+await ffmpeg.load({
+coreURL:await toBlobURL(base+'/ffmpeg-core.js','text/javascript'),
+wasmURL:await toBlobURL(base+'/ffmpeg-core.wasm','application/wasm')
+});
 
- try{
-  if(typeof v.captureStream==="function"){
-   const originalStream=v.captureStream();
-   originalStream.getAudioTracks().forEach(track=>stream.addTrack(track));
-  }
- }catch(e){}
-
- let mime="video/webm";
- if(MediaRecorder.isTypeSupported("video/webm;codecs=vp9")){
-  mime="video/webm;codecs=vp9";
- }else if(MediaRecorder.isTypeSupported("video/webm;codecs=vp8")){
-  mime="video/webm;codecs=vp8";
- }else if(!MediaRecorder.isTypeSupported(mime)){
-  alert("فرمت WebM در این مرورگر پشتیبانی نمی‌شود.");
-  return;
- }
-
- let recorder;
- try{
-  recorder=new MediaRecorder(stream,{mimeType:mime});
- }catch(e){
-  alert("ساخت خروجی در این مرورگر ممکن نیست.");
-  return;
- }
-
- const chunks=[];
- let finished=false;
-
- recorder.ondataavailable=e=>{
-  if(e.data&&e.data.size)chunks.push(e.data);
- };
-
- recorder.onerror=()=>{
-  $("videoStatus").textContent="هنگام ساخت ویدیو خطا رخ داد.";
- };
-
- recorder.onstop=()=>{
-  if(finished)return;
-  finished=true;
-
-  stream.getTracks().forEach(t=>t.stop());
-
-  if(!chunks.length){
-   $("videoStatus").textContent="خروجی ساخته نشد.";
-   return;
-  }
-
-  const blob=new Blob(chunks,{type:"video/webm"});
-  downloadBlob(blob,"zuno-video.webm");
-  $("videoStatus").textContent="خروجی آماده شد.";
-  v.pause();
- };
-
- $("videoStatus").textContent="در حال آماده‌سازی...";
- v.pause();
- v.currentTime=start;
-
- try{
-  await new Promise((resolve,reject)=>{
-   const timeout=setTimeout(()=>reject(new Error("seek timeout")),10000);
-   v.onseeked=()=>{
-    clearTimeout(timeout);
-    resolve();
-   };
-  });
-
-  recorder.start();
-
-  let animationId;
-
-  function drawFrame(){
-   if(recorder.state!=="recording")return;
-   try{ctx.drawImage(v,0,0,canvas.width,canvas.height)}catch(e){}
-   animationId=requestAnimationFrame(drawFrame);
-  }
-
-  drawFrame();
-
-  v.playbackRate=1;
-  await v.play();
-
-  const stopTimer=setInterval(()=>{
-   if(v.currentTime>=end||v.ended){
-    clearInterval(stopTimer);
-    cancelAnimationFrame(animationId);
-    v.pause();
-    if(recorder.state==="recording")recorder.stop();
-   }
-  },100);
-
- }catch(e){
-  if(recorder.state==="recording")recorder.stop();
-  $("videoStatus").textContent="پخش یا خروجی ویدیو ناموفق بود.";
- }
+loaded=true;
 }
 
+$('videoInput').addEventListener('change',e=>{
+const file=e.target.files[0];
+if(!file)return;
 
-/* PDF TOOLS */
+if(videoURL)URL.revokeObjectURL(videoURL);
 
-function pdfImageTool(){
- $("toolContent").innerHTML=`
- ${fileInput("image/*",true)}
- <button id="makePDF">ساخت PDF و دانلود</button>
- <div id="pdfStatus" class="result"></div>
- <p class="note">هر عکس در یک صفحه PDF قرار می‌گیرد.</p>
- `;
+videoURL=URL.createObjectURL(file);
+$('video').src=videoURL;
 
- $("makePDF").onclick=async()=>{
-  const files=[...$("toolFile").files];
-  if(!files.length)return alert("حداقل یک عکس انتخاب کن.");
+$('video').onloadedmetadata=()=>{
+$('endTime').value=$('video').duration.toFixed(2);
+$('videoStatus').textContent='ویدیو آماده ویرایش است.';
+};
+});
 
-  if(!window.jspdf){
-   alert("کتابخانه PDF بارگذاری نشده است. اینترنت را بررسی کن.");
-   return;
-  }
+function getFilter(){
+let filters=[];
 
-  try{
-   const {jsPDF}=window.jspdf;
-   let pdf=null;
+const preset=$('preset').value;
 
-   for(let i=0;i<files.length;i++){
-    const data=await fileToDataURL(files[i]);
-    const img=await loadImage(files[i]);
+if(preset==='gray'||preset==='noir')
+filters.push('hue=s=0');
 
-    const orientation=img.width>img.height?"landscape":"portrait";
+if(preset==='vintage')
+filters.push('colorbalance=rs=.15:gs=.05:bs=-.1');
 
-    if(!pdf){
-     pdf=new jsPDF({orientation,unit:"pt",format:"a4"});
-    }else{
-     pdf.addPage("a4",orientation);
-    }
+if(preset==='cinema')
+filters.push('eq=contrast=1.2:saturation=.8');
 
-    const pageW=pdf.internal.pageSize.getWidth();
-    const pageH=pdf.internal.pageSize.getHeight();
+if(preset==='warm')
+filters.push('colorbalance=rs=.15:bs=-.12');
 
-    const scale=Math.min(
-     (pageW-40)/img.width,
-     (pageH-40)/img.height
-    );
+if(preset==='cool')
+filters.push('colorbalance=bs=.15:rs=-.1');
 
-    const w=img.width*scale;
-    const h=img.height*scale;
+if(preset==='vivid')
+filters.push('eq=saturation=1.5:contrast=1.1');
 
-    const mime=files[i].type==="image/png"?"PNG":"JPEG";
+filters.push(
+'eq=brightness='+$('brightness').value+
+':contrast='+$('contrast').value+
+':saturation='+$('saturation').value
+);
 
-    pdf.addImage(data,mime,(pageW-w)/2,(pageH-h)/2,w,h);
-   }
-
-   pdf.save("zuno-images.pdf");
-   $("pdfStatus").textContent="PDF با موفقیت ساخته شد.";
-
-  }catch(e){
-   $("pdfStatus").textContent="ساخت PDF ناموفق بود. عکس دیگری امتحان کن.";
-  }
- };
+return filters.join(',');
 }
 
-function fileToDataURL(file){
- return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onload=()=>resolve(reader.result);
-  reader.onerror=()=>reject(reader.error);
-  reader.readAsDataURL(file);
- });
+function updatePreview(){
+const v=$('video');
+
+let css='';
+
+const preset=$('preset').value;
+
+if(preset==='gray'||preset==='noir')css+='grayscale(1) ';
+if(preset==='vintage')css+='sepia(.7) ';
+if(preset==='vivid')css+='saturate(1.5) ';
+if(preset==='cinema')css+='contrast(1.2) saturate(.8) ';
+if(preset==='warm')css+='sepia(.25) ';
+if(preset==='cool')css+='hue-rotate(180deg) ';
+
+css+=`brightness(${1+Number($('brightness').value)}) `;
+css+=`contrast(${$('contrast').value}) `;
+css+=`saturate(${$('saturation').value})`;
+
+v.style.filter=css;
+v.playbackRate=Number($('speed').value);
 }
 
-function mergeTool(){
- $("toolContent").innerHTML=`
- ${fileInput(".pdf",true)}
- <button id="mergePDF">ادغام فایل‌ها</button>
- <div id="mergeStatus" class="result"></div>
- `;
+['preset','brightness','contrast','saturation','speed']
+.forEach(id=>{
+$(id).addEventListener('input',updatePreview);
+});
 
- $("mergePDF").onclick=async()=>{
-  const files=[...$("toolFile").files];
-  if(files.length<2)return alert("حداقل دو PDF انتخاب کن.");
-
-  if(!window.PDFLib)return alert("کتابخانه PDF بارگذاری نشده است.");
-
-  try{
-   const merged=await PDFLib.PDFDocument.create();
-
-   for(const f of files){
-    const source=await PDFLib.PDFDocument.load(
-     await f.arrayBuffer()
-    );
-
-    const pages=await merged.copyPages(
-     source,source.getPageIndices()
-    );
-
-    pages.forEach(page=>merged.addPage(page));
-   }
-
-   const bytes=await merged.save();
-
-   downloadBlob(
-    new Blob([bytes],{type:"application/pdf"}),
-    "zuno-merged.pdf"
-   );
-
-   $("mergeStatus").textContent="فایل‌ها ادغام شدند.";
-
-  }catch(e){
-   $("mergeStatus").textContent="ادغام ناموفق بود. ممکن است PDF رمزگذاری شده یا خراب باشد.";
-  }
- };
+function resetVideo(){
+$('preset').value='none';
+$('brightness').value=0;
+$('contrast').value=1;
+$('saturation').value=1;
+$('speed').value=1;
+$('startTime').value=0;
+if($('video').duration)
+$('endTime').value=$('video').duration.toFixed(2);
+updatePreview();
 }
 
-function splitTool(){
- $("toolContent").innerHTML=`
- ${fileInput(".pdf")}
- <div class="field">
-  <label>شماره صفحه موردنظر</label>
-  <input type="number" id="splitPage" min="1" value="1">
- </div>
- <button id="splitPDF">استخراج صفحه و دانلود</button>
- <div id="splitStatus" class="result"></div>
- <p class="note">در این ابزار هر بار یک صفحه از PDF جدا می‌شود.</p>
- `;
+window.resetVideo=resetVideo;
 
- $("splitPDF").onclick=async()=>{
-  const f=$("toolFile").files[0];
-  if(!f)return alert("یک PDF انتخاب کن.");
-  if(!window.PDFLib)return alert("کتابخانه PDF بارگذاری نشده است.");
+async function exportMP4(){
 
-  try{
-   const source=await PDFLib.PDFDocument.load(
-    await f.arrayBuffer()
-   );
+const file=$('videoInput').files[0];
+const status=$('videoStatus');
+const button=$('exportButton');
 
-   const pageNumber=Number($("splitPage").value);
-   const count=source.getPageCount();
-
-   if(!Number.isInteger(pageNumber)||pageNumber<1||pageNumber>count){
-    return alert("شماره صفحه معتبر نیست. تعداد صفحات: "+count);
-   }
-
-   const output=await PDFLib.PDFDocument.create();
-   const [page]=await output.copyPages(source,[pageNumber-1]);
-   output.addPage(page);
-
-   const bytes=await output.save();
-
-   downloadBlob(
-    new Blob([bytes],{type:"application/pdf"}),
-    "zuno-page-"+pageNumber+".pdf"
-   );
-
-   $("splitStatus").textContent="صفحه جدا شد.";
-
-  }catch(e){
-   $("splitStatus").textContent="استخراج صفحه ناموفق بود.";
-  }
- };
+if(!file){
+status.textContent='اول یک ویدیو انتخاب کن.';
+return;
 }
 
+const start=Number($('startTime').value);
+const end=Number($('endTime').value);
+const speed=Number($('speed').value);
 
-/* POSTER DESIGN */
-
-function posterTool(){
- $("toolContent").innerHTML=`
- <div class="field">
-  <label>عنوان پوستر</label>
-  <input id="posterTitle" type="text" value="YOUR TITLE">
- </div>
-
- <div class="field">
-  <label>توضیحات</label>
-  <input id="posterSubtitle" type="text" value="Create something amazing">
- </div>
-
- <div class="row">
-  <div class="field">
-   <label>رنگ پس‌زمینه</label>
-   <input id="posterBG" type="color" value="#242044">
-  </div>
-  <div class="field">
-   <label>رنگ نوشته</label>
-   <input id="posterFG" type="color" value="#ffffff">
-  </div>
- </div>
-
- ${fileInput("image/*")}
-
- <div class="actions">
-  <button id="drawPoster">ساخت پوستر</button>
-  <button id="savePoster">دانلود PNG</button>
- </div>
-
- <canvas id="posterCanvas" width="1080" height="1350" class="preview"></canvas>
- `;
-
- $("posterTitle").oninput=drawPoster;
- $("posterSubtitle").oninput=drawPoster;
- $("posterBG").oninput=drawPoster;
- $("posterFG").oninput=drawPoster;
-
- $("toolFile").onchange=async e=>{
-  const f=e.target.files[0];
-  if(!f)return;
-
-  try{
-   posterImage=await loadImage(f);
-   drawPoster();
-  }catch(err){
-   alert("خواندن عکس ناموفق بود.");
-  }
- };
-
- $("drawPoster").onclick=drawPoster;
-
- $("savePoster").onclick=()=>{
-  drawPoster();
-  $("posterCanvas").toBlob(blob=>{
-   downloadBlob(blob,"zuno-poster.png");
-  },"image/png");
- };
-
- drawPoster();
+if(start<0||end<=start){
+status.textContent='زمان شروع و پایان را بررسی کن.';
+return;
 }
 
-function drawPoster(){
- const canvas=$("posterCanvas");
- if(!canvas)return;
+button.disabled=true;
 
- const ctx=canvas.getContext("2d");
+try{
 
- ctx.fillStyle=$("posterBG").value;
- ctx.fillRect(0,0,canvas.width,canvas.height);
+await loadFFmpeg();
 
- if(posterImage){
-  const maxW=960;
-  const maxH=760;
-  const scale=Math.min(
-   maxW/posterImage.width,
-   maxH/posterImage.height
-  );
+status.textContent='در حال خواندن ویدیو...';
 
-  const w=posterImage.width*scale;
-  const h=posterImage.height*scale;
+const ext=file.name.split('.').pop().toLowerCase();
+const input='input.'+ext;
 
-  ctx.drawImage(
-   posterImage,
-   (canvas.width-w)/2,
-   100+(maxH-h)/2,
-   w,h
-  );
- }
+await ffmpeg.writeFile(
+input,
+new Uint8Array(await file.arrayBuffer())
+);
 
- ctx.fillStyle=$("posterFG").value;
- ctx.textAlign="center";
- ctx.direction="ltr";
- ctx.font="bold 76px Arial";
- ctx.fillText($("posterTitle").value||"YOUR TITLE",540,1030,950);
+const args=[
+'-ss',String(start),
+'-i',input,
+'-t',String(end-start),
+'-vf',getFilter()+',setpts='+String(1/speed)+'*PTS',
+'-af','atempo='+String(speed),
+'-map','0:v:0',
+'-map','0:a?',
+'-c:v','libx264',
+'-preset','ultrafast',
+'-crf','23',
+'-pix_fmt','yuv420p',
+'-c:a','aac',
+'-b:a','128k',
+'-movflags','+faststart',
+'output.mp4'
+];
 
- ctx.font="36px Arial";
- ctx.fillText($("posterSubtitle").value||"",540,1110,950);
+status.textContent='در حال ساخت فایل MP4...';
 
- ctx.font="bold 30px Arial";
- ctx.fillText("ZUNO",540,1260);
+const result=await ffmpeg.exec(args);
+
+if(result!==0){
+throw new Error('FFmpeg processing failed');
 }
 
+const data=await ffmpeg.readFile('output.mp4');
 
-/* TEXT TOOLS */
+const blob=new Blob([data.buffer],{
+type:'video/mp4'
+});
 
-function wordTool(){
- $("toolContent").innerHTML=`
- <div class="field">
-  <label>متن خود را وارد کن</label>
-  <textarea id="wordInput" rows="9" placeholder="متن را اینجا بنویس..."></textarea>
- </div>
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
 
- <div class="row">
-  <div class="card">کلمات: <strong id="wordCount">0</strong></div>
-  <div class="card">کاراکتر: <strong id="charCount">0</strong></div>
-  <div class="card">جملات: <strong id="sentenceCount">0</strong></div>
- </div>
- `;
+a.href=url;
+a.download='ZUNO-Edited.mp4';
+document.body.appendChild(a);
+a.click();
+a.remove();
 
- $("wordInput").oninput=()=>{
-  const text=$("wordInput").value;
-  const trimmed=text.trim();
+setTimeout(()=>URL.revokeObjectURL(url),60000);
 
-  $("wordCount").textContent=
-   trimmed?trimmed.split(/\s+/).length:0;
+status.textContent='🎉 خروجی MP4 آماده دانلود است!';
 
-  $("charCount").textContent=text.length;
+}catch(error){
 
-  $("sentenceCount").textContent=
-   (trimmed.match(/[.!؟?]+/g)||[]).length;
- };
+console.error(error);
+
+status.textContent=
+'ساخت ویدیو ناموفق بود. اینترنت، فضای خالی گوشی و پشتیبانی مرورگر را بررسی کن.';
+
+}finally{
+button.disabled=false;
 }
 
-function caseTool(){
- $("toolContent").innerHTML=`
- <div class="field">
-  <label>متن انگلیسی</label>
-  <textarea id="caseInput" rows="8"></textarea>
- </div>
-
- <div class="actions">
-  <button id="upperCase">UPPERCASE</button>
-  <button id="lowerCase">lowercase</button>
-  <button id="titleCase">Title Case</button>
-  <button class="secondary" id="copyText">کپی متن</button>
- </div>
- `;
-
- $("upperCase").onclick=()=>{
-  $("caseInput").value=$("caseInput").value.toUpperCase();
- };
-
- $("lowerCase").onclick=()=>{
-  $("caseInput").value=$("caseInput").value.toLowerCase();
- };
-
- $("titleCase").onclick=()=>{
-  $("caseInput").value=$("caseInput").value
-   .toLowerCase()
-   .replace(/\b\w/g,char=>char.toUpperCase());
- };
-
- $("copyText").onclick=async()=>{
-  try{
-   await navigator.clipboard.writeText($("caseInput").value);
-   alert("متن کپی شد.");
-  }catch(e){
-   $("caseInput").select();
-   document.execCommand("copy");
-   alert("متن کپی شد.");
-  }
- };
 }
 
+window.exportMP4=exportMP4;
 
-/* END */
+const photo=$('photo');
+
+$('imageInput').addEventListener('change',e=>{
+if(e.target.files[0]){
+photo.src=URL.createObjectURL(e.target.files[0]);
+}
+});
+
+$('imageFilter').addEventListener('change',()=>{
+photo.style.filter=$('imageFilter').value;
+});
+
+function downloadPhoto(){
+if(!photo.src)return alert('ابتدا عکس انتخاب کن');
+
+const canvas=document.createElement('canvas');
+canvas.width=photo.naturalWidth;
+canvas.height=photo.naturalHeight;
+
+const ctx=canvas.getContext('2d');
+ctx.filter=$('imageFilter').value;
+ctx.drawImage(photo,0,0);
+
+canvas.toBlob(blob=>{
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download='ZUNO-Photo.jpg';
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),5000);
+},'image/jpeg',.92);
+}
+
+window.downloadPhoto=downloadPhoto;
+
+async function makePDF(){
+
+const file=$('pdfInput').files[0];
+
+if(!file){
+$('pdfStatus').textContent='ابتدا عکس انتخاب کن.';
+return;
+}
+
+try{
+
+const {jsPDF}=await import(
+'https://esm.sh/jspdf@2.5.1'
+);
+
+const data=await new Promise(resolve=>{
+const reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.readAsDataURL(file);
+});
+
+const img=new Image();
+img.src=data;
+
+await new Promise((resolve,reject)=>{
+img.onload=resolve;
+img.onerror=reject;
+});
+
+const pdf=new jsPDF({
+orientation:img.width>img.height?'landscape':'portrait',
+unit:'px',
+format:[img.width,img.height]
+});
+
+pdf.addImage(data,'JPEG',0,0,img.width,img.height);
+pdf.save('ZUNO-Document.pdf');
+
+$('pdfStatus').textContent='PDF آماده دانلود است.';
+
+}catch(e){
+$('pdfStatus').textContent='تبدیل انجام نشد. دوباره امتحان کن.';
+}
+
+}
+
+window.makePDF=makePDF;
+
 </script>
 </body>
 </html>
